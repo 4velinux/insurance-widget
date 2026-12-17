@@ -1,18 +1,94 @@
-# Insurance card widget
+<div align="center">
 
-Check **when your next payment is due, how much you’ve paid and when cover ends** without digging through old emails.
+<a name="insurance-card-widget"></a>
 
-Give Claude a few details or a redacted policy from any insurer to make a Home Screen card. You can also add verified insurer contacts after you review them.
+# 🛡️ Insurance Card Widget
 
-![Illustrated Home Screen card showing a payment due in 12 days on 29 December 2026, with the amount paid and cover end date shown separately.](docs/images/hero.png)
+### When’s your next payment? Glance at your phone.
 
-[Watch the 45-second silent demo](docs/demo.mp4) · [Open the 18-second GIF](docs/images/demo.gif)
+**Give Claude one date. Get a Home Screen reminder. No policy upload or inbox access needed.**
 
-[Set up Claude](#set-up-claude-once) · [Try a sample](#try-a-sample) · [Android](#android) · [iPhone or iPad](#iphone-or-ipad)
+**by [Pedro Avelino](https://www.linkedin.com/in/pedroavelino/)**
 
-The illustrations use fictional policy details and a real insurer’s website. Layouts and controls vary by device.
+[![LinkedIn · Pedro Avelino](https://img.shields.io/badge/LinkedIn-Pedro%20Avelino-0A66C2?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI%2BPGNpcmNsZSBjeD0iMyIgY3k9IjMiIHI9IjEuNiIgZmlsbD0id2hpdGUiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEuNSA2aDN2OWgtM3pNNyA2aDIuNXYxUTE1IDMgMTUgMTB2NWgtM3YtNVExMiA3IDkuOCA5djZIN3oiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/pedroavelino/)
+[![GitHub · 4velinux](https://img.shields.io/badge/GitHub-4velinux-181717?logo=github&logoColor=white)](https://github.com/4velinux)
+[![Ko-fi · Buy me a coffee](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/psavasp)
 
-## Set up Claude once
+[![Claude skill](https://img.shields.io/badge/Claude-skill-6325D9?logo=claude&logoColor=white)](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md)
+[![Plugin version 0.2.0](https://img.shields.io/badge/plugin-v0.2.0-2E7D32)](plugins/insurance-card-widget/.claude-plugin/plugin.json)
+[![MIT license](https://img.shields.io/badge/license-MIT-673AB7)](LICENSE)
+
+<picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
+    <img src="docs/images/demo.gif" width="960" alt="Illustrated Claude insurance card. Payment is due in 12 days on 29 December 2026. The amount paid and last day of cover appear separately."></picture>
+
+### 📲 [Add the skill to Claude](#quick-start) → [try&nbsp;a&nbsp;date](#just-a-date) → [pin&nbsp;your&nbsp;card](#add-the-custom-widget)
+
+**Leave your policy in the drawer. Try the sample first.**
+
+[45s silent demo](docs/demo.mp4) · [Still image](docs/images/hero.png) · [18s GIF](docs/images/demo.gif)
+
+</div>
+
+---
+
+## 🕵️ Why this exists
+
+I want to know when to pay my insurance. I don’t want to hunt down the right email, open a PDF and figure out which of the three dates on page one I’m looking at.
+
+A receipt tells you what you **paid**. Your payment schedule tells you when to **pay again**. Your policy might still cover you for months after that.
+
+That’s why the card keeps all three separate. And if someone else can see your screen, **Reminder · 7 days** might be all you want to show.
+
+---
+
+## 🧾 One policy, two dates
+
+Take the [fictional Thai and English policy](examples/sample-policy.md). Say it’s **17 December 2026**. Here’s what I’d check before approving the card.
+
+| On the policy | On the card |
+| --- | --- |
+| Premium paid, 28,400 baht | **THB 28,400 paid**. The next bill could be different. |
+| Payment due 29 December 2569 BE | **29 December 2026**. That’s 12 days away. |
+| Last covered day 30 June 2570 BE | **30 June 2027**. Cover continues past the payment date. |
+
+To check the conversion yourself, subtract 543 from each Thai Buddhist year. You can do the whole exercise without sharing a real policy.
+
+**Want to test the contact check?** Ask Claude to look up the insurer in that sample. It’s fictional. Claude should stop and offer a generic reminder without contacts.
+
+[See the verification record](docs/verification.md) for the local checks and manual walkthroughs. Live model responses and installation on Android, iPhone and iPad still need testing.
+
+---
+
+<a name="how-it-works"></a>
+
+## ✨ What’s inside
+
+**📅 Just the countdown**
+
+Type a date and choose a neutral label. No policy number, insurer or amount needed. On small, shared or locked screens, stick to **Reminder** and the days left.
+
+**🪪 The full card**
+
+On a larger, private Home Screen, add the amount you paid, the next payment date and the last day of cover. Pick one policy at a time.
+
+![Three illustrated cards for health, travel and home insurance, showing a payment due in 12 days and cover ending in 7 and 45 days respectively.](docs/images/cards.png)
+
+These examples use fictional policy details. The demo includes a real insurer’s website. The [illustrations](scripts/demo/SOURCES.md) show the intended flow. Layouts and controls vary by device.
+
+**☎️ Optional contacts**
+
+Want the claims number handy? You decide whether Claude can search the insurer’s public site. Check the source before approving a contact. You can skip the search altogether.
+
+---
+
+<a name="quick-start"></a>
+
+## 🚀 Get started
+
+Pick the [simple reminder](#just-a-date) or the [full car insurance card](#a-car-insurance-card). Both use fictional details. **Anthropic processes messages and uploads in the cloud.**
+
+### Set up Claude once
 
 Custom widgets are in beta on **Claude Pro, Max and Ultra** personal plans. Use the latest Claude app and check your device.
 
@@ -23,22 +99,19 @@ On the web or desktop, sign in with the same Claude account you use on your phon
 
 1. In **Settings → Capabilities**, turn on [Code execution and file creation](https://claude.com/docs/skills/overview) (also called **Create and edit files**).
 2. Open [Plugins](https://claude.ai/plugins) and choose **Add → Add marketplace**. Enter `4velinux/insurance-widget`.
-3. Review the [skill instructions](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md) and add **insurance-card-widget**. You can now use the skill in [mobile chats](https://claude.com/docs/plugins/overview).
+3. Review the [skill instructions](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md) and add **insurance-card-widget**. See how account plugins work in [mobile chats](https://claude.com/docs/plugins/overview).
 
-<details>
-<summary>Prefer to upload just the skill?</summary>
+Prefer a ZIP? [Upload the skill directly](#other-ways-to-try-it). Using a terminal? [Claude Code](#claude-code) gives you a static preview only.
 
-After step 1, skip the marketplace. Download the [skill ZIP](dist/insurance-card-widget.zip) and leave it zipped. In **Customize → Skills** (or **Plugins**), select **Add → Upload skill**. If that option is missing, use [Upload plugin](https://claude.com/docs/skills/how-to#upload-the-skill). Select the ZIP and make sure the skill is enabled.
+<a name="examples"></a>
 
-</details>
+### Try a sample
 
-## Try a sample
+Choose either example and paste it into a **regular chat in the Claude mobile app**. Replace Android with iPhone or iPad as needed. Widgets are unavailable in incognito chats.
 
-Open a regular chat in the Claude mobile app. Widgets don’t work in incognito mode. Pick either fictional example and replace Android with your device.
+<a name="just-a-date"></a>
 
-**Anthropic processes messages and uploads in the cloud.** You can try the whole flow without sharing a policy or connecting your inbox.
-
-### Just a date
+#### 📅 Just a date
 
 ```text
 Use insurance-card-widget.
@@ -48,15 +121,17 @@ Payment due 30 June 2027.
 Show only “Reminder” and
 the days left.
 Ask me to approve the date.
-Then ask if I want to skip
+Then ask me to confirm no
 contacts. Don’t search online.
 ```
 
-Claude should **pause twice**. First, check that 30 June is the payment deadline. Then confirm you want no contacts.
+**Expect two pauses.** Approve the date, then confirm you want no contacts. On 23 June 2027 the card should read **Reminder · 7 days**. [Add it on Android](#android) or [on iPhone or iPad](#iphone-or-ipad).
 
-Look for a card showing **Reminder** and the days left. On 23 June 2027 it would read **Reminder · 7 days**.
+**No widget?** Check your [setup](#set-up-claude-once) and chat mode. Ask for a dated text preview and a prompt to try in the app if creation is unavailable.
 
-### A car insurance card
+<a name="a-car-insurance-card"></a>
+
+#### 🚗 A car insurance card
 
 Use a larger widget for details you’re comfortable showing on your screen.
 
@@ -75,9 +150,25 @@ I want no contacts.
 
 The card should show **THB 4,800 paid**, **payment due 1 June** and **cover through 31 August**. Check that Claude hasn’t assumed you owe another THB 4,800.
 
-**No widget?** Check your [setup](#set-up-claude-once) and chat mode. If widget creation is unavailable, ask for a dated text preview and a prompt to try in the app. The preview won’t update or install on your phone.
+<a name="travel-home-and-health"></a>
 
-## Add the custom widget
+#### ✈️ Travel, home and health
+
+Try one of these in place of the car details above. The countdowns assume **17 December 2026** on a large, private Home Screen.
+
+| What to give Claude | What to check |
+| --- | --- |
+| Travel insurance paid in full. Last covered day 24 December 2026. | **Cover ends in 7 days**. No new payment inferred. |
+| Home insurance paid in full. Call the property “Apartment”. Cover ends 31 January 2027. | **Cover ends in 45 days**. Leave the street address out. |
+| Paste the [Thai and English health policy](examples/sample-policy.md) and ask for the next payment and last covered day. | **29 December 2569 BE** becomes **29 December 2026**, 12 days away. Cover continues through **30 June 2027**. |
+
+See the [illustrated policy types](docs/images/types.png) and [ideas for other policies](plugins/insurance-card-widget/skills/insurance-card-widget/references/policy-types.md), including life, pet and motorbike insurance.
+
+---
+
+<a name="add-the-custom-widget"></a>
+
+## 📲 Add the custom widget
 
 Choose the card you just made. Claude’s new-chat shortcut opens a conversation instead.
 
@@ -98,13 +189,18 @@ Use this widget on the Home Screen only. Your launcher can read the widget and u
 
 Small widgets can also appear in StandBy, CarPlay or on the iPad Lock Screen. Check each size and what’s visible while locked. Use only **Reminder** and a countdown on small, shared or locked displays.
 
-## Make a card for your policy
+---
 
-Choose one policy from any insurer. Type only the fields you want or share a permanently redacted excerpt from an email, photo or PDF. You can leave out the policy number entirely. See the [Thai and English sample](examples/sample-policy.md).
+## 💡 Good to know
 
-- **Choose what’s visible.** On a private Home Screen, add the insurer, amount paid with currency, next payment date or last day of cover. Anyone nearby can read or photograph these details. On shared screens, stick to a neutral label and countdown. Don’t rely on automatic hiding.
-- **Want the claims phone number?** If you opt in, Claude can check the insurer’s public website. Review the source, then approve only the verified contacts you want on the card.
-- **Check the card at renewal.** Verify dates and amounts. Keep your policy as proof of cover. Refreshes can lag. Return to the original chat for changes and repeat both approvals. Where available, **Mark as paid** updates the reminder only. It makes no payment.
+### Make a card for your policy
+
+Choose one policy from any insurer. Type just the fields you want or share a permanently redacted excerpt. You can leave out the policy number entirely.
+
+1. **Approve the fields.** Check the dates, currency and amount actually paid against the policy. On a large, private Home Screen you can include the insurer and payment details. Anyone nearby can read or photograph them. On small, shared or locked displays, use only **Reminder** and a countdown. Don’t rely on automatic hiding.
+2. **Approve contacts or confirm you want none.** Claude should wait for permission before searching public sites. Review the official source and approve only verified contacts. Skipping the search still requires this second confirmation.
+
+**Keep your policy as proof of cover.** Refreshes can lag. Check dates, amounts and contacts at renewal. Return to the original chat for changes and repeat both approvals. Where available, **Mark as paid** updates the reminder only. It makes no payment.
 
 Your Claude account settings and retention rules apply. This project runs no server. The skill instructs Claude to skip inbox searches and keep policy details out of other AI and document services. Decline unexpected permissions.
 
@@ -131,7 +227,23 @@ Claude limits sharing, but the widget can appear on your other signed-in devices
 
 </details>
 
-## Claude Code
+---
+
+<a name="other-ways-to-try-it"></a>
+
+## 🛠️ Other ways to try it
+
+<details>
+<summary>Prefer to upload just the skill?</summary>
+
+After [setup step 1](#set-up-claude-once), skip the marketplace. Download the [skill ZIP](dist/insurance-card-widget.zip) and leave it zipped. In **Customize → Skills** (or **Plugins**), select **Add → Upload skill**. If that option is missing, use [Upload plugin](https://claude.com/docs/skills/how-to#upload-the-skill). Select the ZIP and make sure the skill is enabled.
+
+</details>
+
+### Claude Code
+
+<details>
+<summary>Install locally for a static text preview</summary>
 
 For a static preview, run these commands in your terminal. This local install doesn’t add the plugin to your Claude app account or put a widget on your phone.
 
@@ -142,10 +254,22 @@ claude plugin install insurance-card-widget@insurance-card-widget-marketplace
 
 Start a fresh Claude Code session, run `/insurance-card-widget:insurance-card-widget` and request a text preview with the [sample policy](examples/sample-policy.md).
 
+</details>
+
 ---
 
-[Policy types](plugins/insurance-card-widget/skills/insurance-card-widget/references/policy-types.md) · [Checks and device test plan](docs/verification.md) · [Report an issue](https://github.com/4velinux/insurance-widget/issues) (fictional data only) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+<a name="contribute"></a>
 
-Independent project by Pedro. No endorsement by Anthropic or any insurer.
+## 🤝 Contributing
 
-If this helped you, [support my open-source work on Ko-fi](https://ko-fi.com/psavasp).
+Found a date that Claude misreads? [Open an issue](https://github.com/4velinux/insurance-widget/issues) with a **fictional example only**. To add a policy type or an official insurer source, see [Contributing](CONTRIBUTING.md).
+
+## 📄 License
+
+[MIT](LICENSE). Independent project by [Pedro Avelino](https://www.linkedin.com/in/pedroavelino/) ([GitHub](https://github.com/4velinux)). No endorsement by Anthropic or any insurer.
+
+<div align="center">
+
+☕ **If this saved you a hunt through your inbox, [buy me a coffee on Ko-fi](https://ko-fi.com/psavasp).**
+
+</div>
