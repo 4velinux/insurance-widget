@@ -56,7 +56,7 @@ class Distribution(unittest.TestCase):
                     self.assertIn(f'({name.split("/", 1)[1]})', body)
 
     def test_relative_links(self):
-        for base in (ROOT, SOURCE, SOURCE / "references", ROOT / "docs"):
+        for base in (ROOT, PLUGIN, SOURCE, SOURCE / "references", ROOT / "docs"):
             for page in base.glob("*.md"):
                 for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):
                     if link.startswith(("https://", "#")):

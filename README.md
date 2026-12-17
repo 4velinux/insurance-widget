@@ -15,7 +15,7 @@
 [![Ko-fi · Buy me a coffee](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/psavasp)
 
 [![Claude skill](https://img.shields.io/badge/Claude-skill-6325D9?logo=claude&logoColor=white)](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md)
-[![Plugin version 0.2.0](https://img.shields.io/badge/plugin-v0.2.0-2E7D32)](plugins/insurance-card-widget/.claude-plugin/plugin.json)
+[![Plugin version 0.3.0](https://img.shields.io/badge/plugin-v0.3.0-2E7D32)](plugins/insurance-card-widget/.claude-plugin/plugin.json)
 [![MIT license](https://img.shields.io/badge/license-MIT-673AB7)](LICENSE)
 
 <picture>
@@ -68,6 +68,22 @@ To check the conversion yourself, subtract 543 from each Thai Buddhist year. You
 
 Type a date and choose a neutral label. No policy number, insurer or amount needed. On small, shared or locked screens, stick to **Reminder** and the days left.
 
+### What the installed skill builds
+
+These are **offline simulations**, rendered directly from the [0.3.0 template](plugins/insurance-card-widget/skills/insurance-card-widget/references/template.md) in the [skill ZIP](dist/insurance-card-widget.zip). They use a fictional insurer and contacts with the [Roojai Thailand color example](docs/verification.md#palette-evidence). The buttons are local test controls. Claude and your device decide which drawings, actions, colors and sizes are available.
+
+| Small wide | Medium |
+| --- | --- |
+| ![Simulated small wide car widget with date, masked suffix and claims](docs/images/sim-wide.png) | ![Simulated medium widget with payment and cover facts](docs/images/sim-medium.png) |
+| **Square** | **Tall** |
+| ![Simulated square widget with claims phone](docs/images/sim-square.png) | ![Simulated tall widget with four labeled channels and two actions](docs/images/sim-tall.png) |
+
+**Already have a widget?** Update the plugin in Claude or replace your uploaded skill with the new ZIP. Keep only one copy enabled. Check for version 0.3.0. Updating the skill alone leaves existing cards unchanged. Try this in the original regular mobile chat.
+
+> Use insurance-card-widget 0.3.0 to rebuild this private Home Screen widget from the packaged template. Ask me to confirm the fields and whether to check public colors and contacts separately. Show the approved theme, facts and actions before building. Keep the event, date and claims visible without scrolling. Check the layout at each size.
+
+Review the change and any Update prompt, then resize or re-add the new card. Hold and drag the edges on Android or hold and pick a size on Apple. If the artwork, grid or date disappears, ask for regeneration at that size. Larger text may need more space. OS tint or dynamic colors can change the result. Keep text labels even in monochrome. Use a larger widget or a dated text preview if the core information won't fit.
+
 ### 🪪 Expanded cards
 
 On **17 December 2026**, the health payment is due in **12 days**, the car policy renews in **78 days** and the paid-up travel policy has **7 days** of cover left. Open any image for a closer look.
@@ -80,7 +96,7 @@ On **17 December 2026**, the health payment is due in **12 days**, the car polic
 
 ### 📱 Large Home Screen widgets
 
-Below the two columns of policy details, you’ll find phone, LINE, email and website contacts. The home policy renews in **45 days** on **31 January 2027**. Its buttons let you report damage or find a repair service.
+These concept illustrations show possible layouts. The skill uses phone and email as text only and omits unsupported actions. The home policy renews in **45 days** on **31 January 2027**. A verified shortcut can open a relevant page. The widget never submits a claim.
 
 <p align="center">
   <a href="docs/images/widget-health.png"><img src="docs/images/widget-health.png" width="400" alt="Health •••789. 12 days to pay, due 29 Dec 2026. ฿28,400 paid, covered through 30 Jun 2027. Phone, LINE, email and website. Mark as paid or find a network hospital."></a>
@@ -90,6 +106,10 @@ Below the two columns of policy details, you’ll find phone, LINE, email and we
 </p>
 
 These [illustrations](scripts/demo/SOURCES.md) use fictional details and masked policy numbers. The buttons are examples. Available actions vary by device. Keep details on a private Home Screen with enough room to read them.
+
+**🎨 Optional provider colors**
+
+For a private card, try “Check the official website colors for Roojai in Thailand. Skip contacts.” With your consent Claude uses only the public provider name and region for color research. It checks the official domain, shows the [source and accessible color choices](plugins/insurance-card-widget/skills/insurance-card-widget/references/theme.md) and asks before using them. Web tools and sites may receive public queries and request metadata. No policy fields go into lookups. Decline, go offline or skip branding to use local colors. An uncertain insurer needs correction or a generic reminder. Keep the approved color recipe for edits. Resizing and refreshing need no lookup.
 
 **☎️ Optional contacts**
 
@@ -202,7 +222,7 @@ Use this widget on the Home Screen only. Your launcher can read the widget and u
 2. Hold the Home Screen and tap **Edit → Add Widget → Claude**.
 3. Swipe to **Widgets** in the size you want. Tap **Add Widget**, then **Choose**, select your card and tap outside.
 
-Small widgets can also appear in StandBy, CarPlay or on the iPad Lock Screen. Check each size and what’s visible while locked. Use only **Reminder** and a countdown on small, shared or locked displays.
+Extra large requires an iPhone with iOS 27. Small widgets can also appear in StandBy, CarPlay or on the iPad Lock Screen. Check each size and what’s visible while locked. Use only **Reminder** and a countdown on small, shared or locked displays.
 
 ---
 
@@ -213,11 +233,11 @@ Small widgets can also appear in StandBy, CarPlay or on the iPad Lock Screen. Ch
 Choose one policy from any insurer. Type just the fields you want or share a permanently redacted excerpt. You can leave out the policy number entirely.
 
 1. **Approve the fields.** Check the dates, currency and amount actually paid against the policy. On a large, private Home Screen you can include the insurer and payment details. Anyone nearby can read or photograph them. On small, shared or locked displays, use only **Reminder** and a countdown. Don’t rely on automatic hiding.
-2. **Approve contacts or confirm you want none.** Claude should wait for permission before searching public sites. Review the official source and approve only verified contacts. Skipping the search still requires this second confirmation.
+2. **Review the theme and approve contacts or confirm you want none.** Claude should wait for permission before searching public sites. Review the official source and approve only verified contacts. Skipping the search still requires this second confirmation.
 
 **Keep your policy as proof of cover.** Refreshes can lag. Check dates, amounts and contacts at renewal. Return to the original chat for changes and repeat both approvals. Where available, **Mark as paid** updates the reminder only. It makes no payment.
 
-Your Claude account settings and retention rules apply. This project runs no server. The skill instructs Claude to skip inbox searches and keep policy details out of other AI and document services. Decline unexpected permissions.
+Your Claude account settings and retention rules apply. This project runs no server. See the [privacy notice](plugins/insurance-card-widget/PRIVACY.md). The skill instructs Claude to skip inbox searches and keep policy details out of other AI and document services. Decline unexpected permissions.
 
 <details>
 <summary>Using an email excerpt, photo or PDF</summary>
@@ -265,6 +285,13 @@ For a static preview, run these commands in your terminal. This local install do
 ```sh
 claude plugin marketplace add 4velinux/insurance-widget
 claude plugin install insurance-card-widget@insurance-card-widget-marketplace
+```
+
+For an existing local installation, update the marketplace and plugin first.
+
+```sh
+claude plugin marketplace update insurance-card-widget-marketplace
+claude plugin update insurance-card-widget@insurance-card-widget-marketplace
 ```
 
 Start a fresh Claude Code session, run `/insurance-card-widget:insurance-card-widget` and request a text preview with the [sample policy](examples/sample-policy.md).

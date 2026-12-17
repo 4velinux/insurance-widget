@@ -1,6 +1,6 @@
 {
   "name": "insurance-card-widget",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Review policy details and prepare a personal card preview or a widget in a supported Claude app",
   "author": { "name": "4velinux" },
   "icon": "./.claude-plugin/icon.png",

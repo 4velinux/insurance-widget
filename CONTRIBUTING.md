@@ -13,11 +13,14 @@ Use synthetic examples only in tests, issues, pull requests, screenshots and dem
 Use a POSIX shell, Python 3.9+ with its standard library and Claude Code for manifest checks. There is no zip CLI dependency.
 
 ```sh
-claude plugin validate .
-claude plugin validate plugins/insurance-card-widget
+claude plugin validate --strict .
+claude plugin validate --strict --profile directory plugins/insurance-card-widget
 ./scripts/package.sh
 python3 -B -m unittest discover -s tests -v
 git diff --check
 ```
 
 The packager replaces the ZIP only after a successful build. Commit the rebuilt `dist/insurance-card-widget.zip` alongside skill edits. If adding a reference, link it from the skill and include it in the explicit file list in `scripts/package.py`. Keep the skill upload Markdown-only. The ZIP holds the skill directory, not the plugin manifests, tests or media.
+
+
+Node.js 22+ runs the packaged date and color tests (skipped if Node is missing). To regenerate the four synthetic screenshots and exercise responsive fit, run `python3 scripts/preview.py` after packaging with Playwright for Python and Chromium on PATH. This uses the HTML reference from the ZIP offline. Keep real screenshots, policies and credentials out of the repository. Read the [Directory limitations](docs/verification.md#directory-readiness) before considering submission.

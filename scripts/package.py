@@ -9,7 +9,7 @@ SOURCE = ROOT / "plugins" / NAME / "skills" / NAME
 OUTPUT = ROOT / "dist" / f"{NAME}.zip"
 # Explicitly exclude local notes, credentials, test fixtures and tooling.
 FILES = ("SKILL.md", "references/design.md", "references/insurers.md",
-         "references/policy-types.md")
+         "references/policy-types.md", "references/theme.md", "references/template.md")
 
 
 def main():
