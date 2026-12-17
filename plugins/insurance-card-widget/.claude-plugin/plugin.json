@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "description": "Review policy details and prepare a personal card preview or a widget in a supported Claude app",
   "author": { "name": "4velinux" },
+  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/4velinux/insurance-widget",
   "license": "MIT",
   "keywords": ["insurance", "widget", "android", "iphone", "ipad", "thailand"]
