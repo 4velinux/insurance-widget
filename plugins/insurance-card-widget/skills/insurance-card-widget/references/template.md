@@ -1,25 +1,35 @@
-# Widget build sheet · 0.3.0
+# Widget build sheet · 0.5.1
 
 ## Handoff to Claude's mobile widget capability
 
 Read this whole file. Pass a filled version of this instruction **and the relevant layout, resolved colors, drawing and logic below** into the actual widget creation or edit request. Don't hand off a generic summary or rely on the builder seeing these files. These are reference primitives, not a documented Claude API. Translate to the supported widget format. Never substitute a web page or standalone HTML artifact for a widget.
 
-> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [resolved six hex tokens and original type motif]. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. Keep the exact event date beside a compact countdown. Reserve space for claims before secondary rows. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
+> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [six resolved hex tokens, approved category title and selected offline artwork or its path tuple below]. Lay the symbol directly on the field. Preserve transparency inside and around it with no tile, matte, shadow or glow. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. On every private size show [approved policy display and mode] in full beside or above claims, wrapping without truncation. Keep the exact event date beside a compact countdown. Reserve space for claims before secondary rows. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
 
-Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unpaid only) and end (last covered day). Translate strings and date formatting for the user's locale. Supply label (approved type or short title), optional provider, motif, theme, facts as ordered [label,value] pairs (masked Policy, Paid including currency, Cover through if distinct, interval or extra), contacts as [purpose/channel,value] pairs, claims and secondary as approved descriptive labels. Use an ordered list without gaps. Include a masked suffix only after applying step 2, never pass an unmasked ID into this reference. Refresh dependent facts with the event. Order claims text first and set claimsTextFirst=true if a claims channel is available without a claims button. For example, consider network garages for motor, network hospitals for health or repair services for home. Service shortcuts require the same explicit lookup permission, destination checks and approval as contacts. Pass only supported action labels matched to a verified, approved destination or confirmed local action handler. Keep URLs out of text interpolation. Use host action bindings, never generate executable strings. Restricted inputs contain only restricted=true and approved calculation dates. Neutralize before constructing any view.
+Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unpaid only) and end (last covered day). Translate strings and date formatting for the user's locale. Supply label (approved type or short title), optional provider, motif, theme, facts as ordered [label,value] pairs (Paid including currency, Cover through if distinct, interval or extra), contacts as [purpose/channel,value] pairs, claims and secondary as approved descriptive labels. Use an ordered list without gaps. Refresh dependent facts with the event. Order claims text first and set claimsTextFirst=true if a claims channel is available without a claims button. For example, consider network garages for motor, network hospitals for health or repair services for home. Service shortcuts require the same explicit lookup permission, destination checks and approval as contacts. Pass only supported action labels matched to a verified, approved destination or confirmed local action handler. Keep URLs out of text interpolation. Use host action bindings, never generate executable strings. Restricted inputs contain only restricted=true and approved calculation dates. Neutralize before constructing any view.
+
+**Policy binding for all types.** At review, use policyDisplay below with the supplied policyNumber string and policyMode (full by default, masked or omit by explicit choice). Resolve missing, incomplete or redacted input in step 2 first. Never reconstruct it. Preserve prior choices across updates and resize. Pass only the approved display string as policyNumber, the mode and translated policyLabel into the builder. For masking, pass only the approved mask (standard ••• prefix), never the original. For a custom mask adapt policyDisplay to preserve that approved literal only. Migrate old Policy facts to the separate field after review. Never recover a full number from prior context when the person chose masking or omission. Omit the field entirely when excluded. Keep it separate from optional facts. No identifier in links, actions, lookups, analytics or hidden copies.
 
 | Usable example at default font | Private composition, top to bottom |
 |---|---|
-| 380 × 175 small wide | Illustrated title, event and date. Masked policy beside claims, or claims text. |
-| 380 × 270 medium | Same hero, 2 × 2 facts, claims. |
+| 380 × 175 small wide | Illustrated title, event and date. Policy beside claims, or above claims text. |
+| 380 × 270 medium | Same hero, 2 × 2 facts starting with Policy, claims. |
 | 380 × 364 square | Add labeled contact rows and a policy-specific action where they fit. |
 | 380 × 645 tall | Enlarge art and spacing, show complete approved grid, labeled channels, full-width claims and secondary action. |
 
-These are fitting examples, never assumed platform sizes. Apply the most detailed variant that fits both dimensions. Reduce space, secondary actions, extra contacts and optional facts before removing the motif. Keep the event and date together. Never clip, auto-shrink type, scroll or hide core facts behind tabs. If even the minimal layout fails, request a larger size or provide the text fallback. No empty cards or placeholders. Where custom drawing isn't supported use a built-in type symbol or a plain type title. If colors are overridden, preserve event wording, weight, spacing, separators and labels using system foreground/background pairs.
+These are fitting examples, never assumed platform sizes. Apply the most detailed variant that fits both dimensions. Reduce space, secondary actions, extra contacts and optional facts before removing the motif. Keep the event and date together. Keep the approved policy display on compact, expanded and large private Android and Apple cards even with no contacts or only text claims. Wrap long strings across lines or a full-width row without changing characters. Never shorten, ellipsize, mask to fit or drop it. Never clip, auto-shrink type, scroll or hide core facts behind tabs. If even the minimal layout fails, request a larger size or provide the text fallback. No empty cards or placeholders. Keep the approved category title readable with or without art. If colors are overridden, preserve event wording, weight, spacing, separators and labels using system foreground/background pairs.
+
+## Send one offline illustration
+
+For an approved private category, use its exact motif key from [policy types](policy-types.md). Keep the approved, localized type in the title even for shared motifs. With no type approval omit motif and use the approved neutral title. Never attach artwork or category text in restricted mode.
+
+1. Only if onField is white and the current Claude widget tool explicitly supports embedded transparent images, read the matching `assets/<key>.png` from this installed skill at creation. Pass its bytes inline using that supported mechanism. For the offline HTML reference, pass a fifth argument to paint, a map of motif key to `data:image/png;base64,` plus the base64 of that packaged file. Never take asset paths, bytes or URLs from input. Never pass a file path for the widget to resolve, fetch a URL or assume access to the package at runtime.
+2. If onField is black or PNG support is unavailable, uncertain or rejected, include the exact selected tuple from motifs below in the build request. Use the given width and height for a viewBox starting at (0,0). Draw the main path with even-odd fill in onField. Overlay the cyan and vermilion paths in #00E5FF and #FF3527 on dark fields or #005064 and #921A0D when onField is black. Keep the canvas transparent in both cases. If paths are unsupported, use the title alone. Disclose the fallback. In a copyable app prompt include the selected path values rather than a reference to the package. Never substitute emoji, stock clip art or a generated image.
+3. Fit the entire silhouette centered with uniform scale, no cropping or stretch. Keep the built-in clear inset. Reserve about 40% of the header width away from type. The card field must show through openings such as the wheels and windows. Check wheel edges, wing tips and fine strokes at the smallest size. If illegible, protect the approved title, policy display, event, date and claims first. Reuse identical assets and tokens at every size.
 
 ## Reusable rendering reference
 
-This self-contained reference is also the offline layout test. Adapt primitives rather than assuming DOM, SVG, JavaScript, custom fonts or tap targets exist. The host calls paint on creation, refresh and size/text changes. Mount into an empty root sized by its parent or stylesheet, with no inline styling. Bind activate to the host's allowed operations only. A false result requires a larger size or fallback.
+This self-contained reference is also the offline layout test. Adapt primitives rather than assuming DOM, SVG, JavaScript, custom fonts or tap targets exist. In this reference the test harness calls paint on creation, refresh and size/text changes. Mount into an empty root sized by its parent or stylesheet, with no inline styling. Bind activate to the host's allowed operations only. A false result requires a larger size or fallback.
 
 ```html
 <style>
@@ -30,25 +40,30 @@ This self-contained reference is also the offline layout test. Adapt primitives 
 .ic header,.ic footer,.ic .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ic header{flex:1}
 .ic .name{font-size:.91em;font-weight:600}
-.ic .title{font-size:1.25em;font-weight:750}
+.ic .title{font-size:1.25em;font-weight:750;letter-spacing:-.02em}
 .ic .event{font-weight:750;font-size:1.42em;letter-spacing:-.025em;margin:3px 0}
-.ic .art{width:32%;flex:none}
-.ic svg{display:block;width:100%}
+.ic .art{width:40%;height:102px;flex:none}
+.ic .art :is(img,svg){display:block;width:100%;height:100%;object-fit:contain}
+.ic .date{font-weight:600}
 .ic section{background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:16px}
 .ic .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
-.ic small{font-size:.84em;display:block}
+.ic .policy{min-width:0}
+.ic .policy b{display:block;white-space:break-spaces;word-break:break-all;text-wrap:balance;unicode-bidi:isolate}
+.ic footer .policy{flex:1}
+.ic footer .policy+button{flex:none;max-width:46%}
+.ic small{font-size:.84em;display:block;font-weight:500}
 .ic .row{padding:6px 0}
-.ic .row+.row{border-top:1px solid currentColor}
-.ic button{font:inherit;font-weight:750;border:none;border-radius:24px;min-height:48px;
+.ic .row+.row{border-top:1px solid #345070}
+.ic button{font:inherit;font-weight:750;border:none;border-radius:16px;min-height:48px;
   padding:6px 15px;background:var(--accent);color:var(--onAccent);flex:1}
 .ic .second{background:var(--surface);color:var(--ink)}
 .ic.tight{padding:10px 14px;gap:6px}
 .ic.tight .event{font-size:1.2em;margin:0}
-.ic.tight .art{width:26%}
+.ic.tight .art{height:86px}
 .ic.tight section{padding:7px 12px}
 .ic.tight .facts{row-gap:4px}
 .ic.tall{padding:20px;gap:14px}
-.ic.tall .art{width:35%}
+.ic.tall .art{width:43%;height:126px}
 .ic.tall .event{font-size:1.55em}
 .ic.tall .row{padding:10px 0}
 .ic.tall footer{flex-direction:column;align-items:stretch}
@@ -67,7 +82,7 @@ function resolveTheme(field,accent){
   }
   const foreground=c=>lum(c)+.05>=Math.sqrt(.0525)?black:white
   return {field,onField:foreground(field),accent,onAccent:foreground(accent),
-          surface:white,ink:foreground(field)===white?field:black}
+          surface:'#03152E',ink:white}
 }
 function status(d,now){
   const day=s=>Date.UTC(...s.split('-').map((v,i)=>Number(v)-(i===1?1:0)))
@@ -83,19 +98,76 @@ function status(d,now){
   return [event+(n<0?'':n===0?' today':' in '+span),
     new Date(day(date)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})]
 }
-// Constant vector paths only. Never put user or website strings into markup.
-function illustration(type){
-  const art={
-    motor:'<path fill="#d6ecff" d="M7 57Q7 49 15 47L33 43 50 23H86L101 43Q114 44 114 54V69H7Z"/><path fill="#28629a" d="M42 43 55 28H66V43ZM71 28H84L94 43H71Z"/><path stroke="var(--accent)" stroke-width="5" d="M8 54h14m80 0h12"/><g fill="#e2f3ff" stroke="#122e4c" stroke-width="7"><circle cx="30" cy="68" r="9"/><circle cx="92" cy="68" r="9"/></g>',
-    home:'<path fill="#e5f5ff" d="M25 42 60 13 95 42V76H25Z"/><path stroke="#4992ba" stroke-width="8" fill="none" d="M14 48 60 10 106 48"/><path fill="#255575" d="M51 76V50H69V76"/>',
-    health:'<path fill="#ffe5ee" d="M60 78Q-6 36 26 17Q45 7 60 29Q75 7 94 17Q126 36 60 78"/><path stroke="#873558" fill="none" stroke-width="5" d="M25 44H46L52 34 61 57 68 44H92"/>',
-    travel:'<circle cx="56" cy="47" r="33" fill="#94d5f5"/><path fill="white" d="M9 33 112 9 65 73 52 47 91 22 46 42Z"/>',
-    other:'<path fill="#e5f5ff" d="M60 8 95 21Q95 66 60 80Q25 66 25 21Z"/><path stroke="#22516c" fill="none" stroke-width="7" d="M42 43 55 56 79 31"/>'
-  }
-  return '<svg aria-hidden="true" viewBox="0 0 120 88"><path fill="#ffffff" opacity=".13" d="M0 55 110 0H120V19L0 79Z"/><circle cx="88" cy="26" r="24" fill="var(--accent)"/><ellipse cx="60" cy="79" rx="52" ry="6" opacity=".22"/>'+
-    (Object.hasOwn(art,type)?art[type]:art.other)+'</svg>'
+// Each tuple is viewBox width, height, main silhouette, cyan and vermilion.
+// Only the constant paths below enter SVG markup.
+const motifs={
+  motor:[212,87,
+    'M6 29L36 22Q102 -12 144 23Q185 23 206 39L181 32Q198 45 206 39Q200 49 188 40Q180 32 170 31L65 29L69 32Q55 25 6 29ZM51 22Q102 -3 136 23Q95 26 51 22ZM28 52a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M33 52a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M150 52a17 17 0 1 0 34 0a17 17 0 1 0 -34 0M155 52a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M6 63L27 60L31 65ZM61 64L66 57Q105 55 146 62ZM185 63L198 57L205 47Q199 60 206 61Z',
+    'M79 49Q99 30 149 37Q119 37 79 49ZM18 74Q50 70 112 69Q56 76 18 74Z',
+    'M6 43L9 34L28 30Q15 34 6 43ZM56 81Q105 70 194 69Q114 80 56 81Z'],
+  health:[160,138,
+    'M73 128C-56 38 32 -29 83 27C123 -28 187 36 124 97C170 37 118 -7 83 33C49 -10 -44 33 73 128ZM19 72L51 70L58 59L65 74L77 36L84 85L94 59L101 70L135 72L98 75L94 68L82 104L76 59L65 89L58 69L54 75Z',
+    'M20 58Q19 12 66 21Q35 21 20 58Z',
+    'M75 132C85 111 113 100 135 73Q127 96 75 132Z'],
+  travel:[202,115,
+    'M6 42L111 41C137 32 139 63 119 58L87 66L111 56Q96 56 111 50Q54 49 6 42ZM46 19L58 19L84 39H72ZM85 39C111 26 164 -2 182 8L170 12L172 15L188 11Q195 12 195 16L144 37Q129 31 111 39ZM194 18Q186 29 150 42Q183 27 194 18ZM122 43C116 43 119 56 124 54C130 53 128 42 122 43ZM34 77L68 52L88 54ZM134 53L157 41C165 38 171 53 161 55H146L149 52ZM160 43C155 43 157 54 161 53C166 52 165 43 160 43ZM116 34a2 2 0 1 0 0 -4a2 2 0 1 0 0 4M123 31a2 2 0 1 0 0 -4a2 2 0 1 0 0 4M130 28a2 2 0 1 0 0 -4a2 2 0 1 0 0 4M137 25a2 2 0 1 0 0 -4a2 2 0 1 0 0 4M144 22a2 2 0 1 0 0 -4a2 2 0 1 0 0 4M151 20a2 2 0 1 0 0 -4a2 2 0 1 0 0 4',
+    'M41 59C-14 105 46 97 116 75C15 122 -29 101 41 59Z',
+    'M27 106Q77 101 137 69Q74 117 27 106ZM49 23L70 38H60Z'],
+  home:[157,126,
+    'M6 67L78 6L147 67H135L78 23L19 67ZM6 120L30 110V67L40 60V108L64 105V68H91V105H88V71H67V108Q42 111 6 120ZM115 60L125 67V106L115 105ZM80 90a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0',
+    'M34 63L78 30L111 56L78 38Z',
+    'M101 13H113V33L101 23ZM32 119Q112 97 151 117Q97 111 32 119Z'],
+  other:[119,134,
+    'M60 6Q80 21 113 26Q115 97 60 128Q5 97 6 26Q38 21 60 6ZM60 16Q42 28 14 33Q13 91 60 119Q106 91 105 33Q79 29 60 16ZM34 69L44 62L55 72L102 33L55 89Z',
+    'M23 75Q17 53 21 36L60 22Q17 42 23 75Z',
+    'M59 112Q88 87 99 65Q91 97 59 112Z'],
+  life:[152,134,
+    'M62 111C52 88 11 111 6 43C22 51 61 43 63 87Q59 64 15 54C22 92 59 78 62 111ZM64 128C70 68 124 99 134 22Q80 39 68 80C68 11 123 24 146 6C145 124 82 64 64 128Z',
+    'M31 66Q56 74 62 100Z',
+    'M67 106Q76 61 119 42Q77 74 67 106Z'],
+  motorcycle:[198,118,
+    'M61 66A29 29 0 1 0 65 83L58 84A22 22 0 1 1 54 69ZM147 67A27 27 0 1 0 181 62L174 59Q163 54 155 59L167 85L165 64A20 20 0 1 1 151 71ZM14 20Q43 20 57 28Q58 40 78 40C88 41 86 12 129 27L139 21L144 24Q138 23 131 32C85 16 104 50 69 46Q54 45 48 33ZM123 6Q170 13 181 46Q174 37 157 33L170 46Q121 25 91 59Q111 33 156 32Q146 16 123 6ZM61 49L87 57L81 69Q77 57 61 49ZM28 85Q43 74 72 68L83 81Q70 75 28 85ZM66 98Q90 79 134 98Q102 91 66 98ZM122 85Q121 72 136 53L118 55Q139 40 161 50Q123 67 134 94Z',
+    'M84 76Q103 54 136 53Q116 59 84 76Z',
+    'M17 24L47 35L57 49Z'],
+  pet:[145,124,
+    'M22 75C2 69 0 29 24 41C45 53 45 82 22 75ZM23 72C13 68 6 39 24 48C38 56 39 78 23 72ZM54 49C32 48 30 0 55 7C75 12 73 50 54 49ZM54 46C43 45 39 10 56 14C69 18 68 47 54 46ZM88 50C66 47 78 0 98 10C116 18 105 51 88 50ZM89 47C76 45 86 11 99 17C110 23 101 48 89 47ZM111 75C90 71 115 27 134 42C147 53 128 79 111 75ZM112 72C98 68 122 37 133 50C139 58 124 75 112 72ZM48 113C22 116 21 93 37 81C48 73 50 54 73 54C92 54 94 71 107 79C128 93 122 129 80 113C113 120 113 95 98 84C90 78 86 63 73 63C60 63 55 78 45 85C33 95 32 114 48 113Z',
+    'M18 65Q11 48 24 49Q17 52 18 65ZM45 35Q43 12 57 15Q49 17 45 35ZM82 34Q86 14 98 18Q88 19 82 34ZM109 62Q119 43 131 51Q120 49 109 62Z',
+    'M44 117Q76 92 101 106Q102 115 86 111Q66 104 44 117Z'],
+  business:[161,124,
+    'M47 25Q47 6 65 6H93Q112 6 112 25H104Q104 14 93 14H65Q55 14 55 25ZM64 77Q6 71 6 51V41Q6 27 22 27H139Q155 27 155 41V51Q155 71 96 77V74Q147 64 147 50V43Q147 35 138 35H23Q14 35 14 43V50Q14 64 64 74ZM8 61L15 68L17 101Q17 110 26 110H135Q144 110 144 101L146 68L153 61V104Q153 118 139 118H22Q8 118 8 104ZM67 69Q67 65 71 65H89Q93 65 93 69V82Q93 86 89 86H71Q67 86 67 82ZM72 69V82H88V69Z',
+    'M26 55Q12 43 33 41L82 39Q32 45 26 55Z',
+    'M81 108Q135 99 142 74L138 97Q137 106 81 108Z']
 }
-function paint(root,d,now,activate){
+function symbolSVG(key,foreground){
+  const [w,h,main,cyan,red]=motifs[key]
+  const light=foreground==='#000000'
+  return '<svg viewBox="0 0 '+w+' '+h+'">'+
+    '<path fill="'+(light?'black':'white')+'" fill-rule="evenodd" d="'+main+'"/>'+
+    '<path fill="'+(light?'#005064':'#00E5FF')+'" d="'+cyan+'"/>'+
+    '<path fill="'+(light?'#921A0D':'#FF3527')+'" d="'+red+'"/></svg>'
+}
+function illustration(box,type,assets,foreground){
+  const key=Object.hasOwn(motifs,type)?type:'other'
+  box.setAttribute('aria-hidden','true')
+  const draw=()=>{box.innerHTML=symbolSVG(key,foreground)}
+  if(foreground==='#000000') return draw()
+  const png=assets?.[key]
+  if(!/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(png)) return draw()
+  const image=document.createElement('img')
+  image.alt=''
+  image.onerror=draw
+  image.src=png
+  box.append(image)
+}
+function policyDisplay({restricted,policyNumber:n,policyMode:mode='full'}){
+  if(restricted || typeof n!=='string' || !n.trim()) return ''
+  if(mode==='full') return n
+  if(mode!=='masked') return ''
+  const chars=Array.from(n)
+  if(n.startsWith('•••') && chars.length<=6) return n
+  return chars.length>3?'•••'+chars.slice(-3).join(''):''
+}
+function paint(root,d,now,activate,assets){
   const [event,date]=status(d,now)
   const add=(parent,tag,cls='',text='')=>{
     const el=document.createElement(tag)
@@ -119,7 +191,15 @@ function paint(root,d,now,activate){
     root.replaceChildren()
     return false
   }
-  const facts=d.facts||[], contacts=d.contacts||[]
+  // Route legacy policy facts through the same privacy and fit rules exactly once.
+  const labels=new Set(['Policy','Policy number',d.policyLabel||'Policy'])
+  const old=(d.facts||[]).filter(([key])=>labels.has(key))
+  const facts=(d.facts||[]).filter(([key])=>!labels.has(key))
+  const number=policyDisplay(!Object.hasOwn(d,'policyNumber') && old.length===1
+    ? {...d,policyNumber:old[0][1]} : d)
+  const policy=number?[d.policyLabel||'Policy',number]:null
+  if(policy) facts.unshift(policy)
+  const contacts=d.contacts||[]
   const height=root.clientHeight
   // Try richer variants first. Protect a text-only claims channel when applicable.
   const minRows=!d.claims && d.claimsTextFirst && contacts.length?1:0
@@ -133,9 +213,10 @@ function paint(root,d,now,activate){
           add(title,'div','title',d.label)
           add(title,'div','event',event)
           if(date) add(title,'div','date',date)
-          if(d.motif) add(hero,'div','art').innerHTML=illustration(d.motif)
-          function fact(parent,[key,value]){
-            const cell=add(parent,'div')
+          if(d.motif) illustration(add(hero,'div','art'),d.motif,assets,d.theme.onField)
+          function fact(parent,pair){
+            const [key,value]=pair
+            const cell=add(parent,'div',pair===policy?'policy':'')
             add(cell,'small','',key)
             add(cell,'b','',value)
           }
@@ -143,6 +224,7 @@ function paint(root,d,now,activate){
             const grid=add(root,'section','facts')
             facts.slice(0,count).forEach(pair=>fact(grid,pair))
           }
+          if(!count && policy && (!d.claims || rows)) fact(root,policy)
           if(rows){
             const list=add(root,'section')
             for(const [key,value] of contacts.slice(0,rows)){
@@ -153,7 +235,7 @@ function paint(root,d,now,activate){
           }
           if(d.claims||second){
             const bar=add(root,'footer')
-            if(!count && facts.length && !rows) fact(bar,facts[0])
+            if(!count && policy && !rows) fact(bar,policy)
             for(const key of ['claims','secondary']){
               if(!d[key] || (key==='secondary'&&!second)) continue
               const button=add(bar,'button',key==='secondary'?'second':'',d[key])
@@ -162,9 +244,6 @@ function paint(root,d,now,activate){
           }
           if(fits()) return true
           if(!count && rows===minRows && mode==='tight'){
-            // Keep claims and date even when the last optional fact is too long.
-            root.querySelector('footer div')?.remove()
-            if(fits()) return true
             root.querySelector('.name')?.remove()
             if(fits()) return true
             root.querySelector('.art')?.remove()
@@ -183,5 +262,5 @@ function paint(root,d,now,activate){
 ## Reject and regenerate before delivery
 
 - Compare the generated result against the filled request in each offered size, after resizing back, after a date change and with larger type. Check the **actual** card or preview if accessible. Otherwise report checks as design-only and ask for on-device inspection. Never claim device fidelity from this reference.
-- Reject generic purple panels, missing approved theme without system override, missing motif without fallback, giant number, slider, internal scrolling, cut-off amounts/dates, empty shells, unlabeled icons, inaccessible contrast or a displaced approved claims action. Rebuild in the original chat from the approved recipe and template, preserving data and permissions. Re-run both approvals for edits or changes to displayed fields, destinations, colors or privacy. If unsupported, disclose exactly what was reduced and request a larger size or offer the static fallback.
+- Reject any missing, clipped or altered approved policy display, privacy mismatch, generic purple panels, missing approved theme without system override, a boxed or haloed silhouette, filled openings, missing motif without fallback, giant number, slider, internal scrolling, cut-off amounts/dates, empty shells, unlabeled icons, inaccessible contrast or a displaced approved claims action. Rebuild in the original chat from the approved recipe and template, preserving data and permissions. Re-run both approvals for edits or changes to displayed fields, destinations, colors or privacy. If unsupported, disclose exactly what was reduced and request a larger size or offer the static fallback.
 - Recheck restricted output, local day transitions, text contrast, tint, supported links and hit areas (target 48 logical units on Android, 44 on Apple). No network during resize or refresh. Never bypass a host limit or promise a refresh time.

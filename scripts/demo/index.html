@@ -78,7 +78,7 @@ svg {width:52px; height:52px}
 .facts div {font-size:37px; font-weight:710; letter-spacing:-.02em}
 .facts div:first-child {font-size:61px; line-height:1.08; grid-column:1 / -1; border-bottom:3px solid var(--track); color:var(--deep)}
 .facts .payment {display:grid; grid-template-columns:subgrid; align-items:baseline}
-.facts .policy {font-size:48px; line-height:66px; color:var(--ink)}
+.facts .policy {font-size:37px; line-height:66px; color:var(--ink)}
 .facts .policy small {line-height:1.08}
 .facts small {display:block; color:var(--muted); font-size:31px; font-weight:510; margin-bottom:3px}
 .actions {position:absolute; bottom:24px; left:24px; right:24px; display:flex; align-items:center; justify-content:center;
@@ -130,7 +130,7 @@ svg {width:52px; height:52px}
     <div class="facts">
       <div class="payment">
         <span><small>Next payment due</small><span class="due">29 Dec 2026</span></span>
-        <span class="policy"><small>Policy number</small><span class="suffix">•••789</span></span>
+        <span class="policy"><small>Policy number</small>DEMO-789</span>
       </div>
       <div><small>Amount paid</small><span class="paid">฿28,400</span></div>
       <div><small>Cover until</small><span class="end">30 Jun 2027</span></div>
@@ -161,7 +161,7 @@ svg {width:52px; height:52px}
 <template id="send">
   <div class="panel">
     <div class="row">@file-text@<span>Policy.pdf</span><small>Redacted</small></div>
-    <div class="quote t-lead">“Show my due date and •••789 on a large Android Home Screen widget.”</div>
+    <div class="quote t-lead">“Show my due date and <b style="white-space:nowrap">DEMO-789</b> on a large Android Home Screen widget.”</div>
     <div class="badge t-sub">@arrow-down@ Claude</div>
   </div>
 </template>
@@ -169,7 +169,7 @@ svg {width:52px; height:52px}
   <div class="panel review">
     <div class="badge t-sub">@file-text@ Large Home Screen widget</div>
     <div class="row"><small>Plan</small><span>Health Insurance</span></div>
-    <div class="row"><small>Policy</small><span>•••789</span></div>
+    <div class="row"><small>Policy</small><span>DEMO-789</span></div>
     <div class="row"><small>Due</small><span>29 Dec 2026 · Due soon</span></div>
     <div class="row"><small>Paid</small><span>฿28,400</span></div>
     <div class="row"><small>Ends</small><span>30 Jun 2027</span></div>

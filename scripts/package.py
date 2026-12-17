@@ -1,4 +1,4 @@
-"""Build a reproducible, markdown-only Claude skill ZIP."""
+"""Build a reproducible, offline Claude skill ZIP."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
@@ -9,7 +9,10 @@ SOURCE = ROOT / "plugins" / NAME / "skills" / NAME
 OUTPUT = ROOT / "dist" / f"{NAME}.zip"
 # Explicitly exclude local notes, credentials, test fixtures and tooling.
 FILES = ("SKILL.md", "references/design.md", "references/insurers.md",
-         "references/policy-types.md", "references/theme.md", "references/template.md")
+         "references/policy-types.md", "references/theme.md", "references/template.md",
+         "assets/motor.png", "assets/health.png", "assets/travel.png",
+         "assets/home.png", "assets/other.png", "assets/life.png",
+         "assets/motorcycle.png", "assets/pet.png", "assets/business.png")
 
 
 def main():

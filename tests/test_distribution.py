@@ -40,7 +40,7 @@ class Distribution(unittest.TestCase):
 
     def test_upload_tree_and_bytes(self):
         expected = {f"{NAME}/{p.relative_to(SOURCE).as_posix()}": p.read_bytes()
-                    for p in SOURCE.rglob("*.md")}
+                    for p in SOURCE.rglob("*") if p.is_file()}
         with ZipFile(ZIP) as archive:
             self.assertIsNone(archive.testzip())
             self.assertCountEqual(archive.namelist(), list(expected))
@@ -52,7 +52,7 @@ class Distribution(unittest.TestCase):
             self.assertEqual(fields["name"], NAME)
             self.assertTrue(0 < len(fields["description"]) <= 1024)
             for name in expected:
-                if name != f"{NAME}/SKILL.md":
+                if name.endswith(".md") and name != f"{NAME}/SKILL.md":
                     self.assertIn(f'({name.split("/", 1)[1]})', body)
 
     def test_relative_links(self):

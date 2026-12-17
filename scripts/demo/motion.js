@@ -13,7 +13,7 @@ const scenes = [
     'Claude processes it in the cloud. Widgets require an eligible plan.',
     'Claude uses the cloud. Eligible plan required.'],
   ['details', 8, 4, 'confirm', 'First check', 'Approve the|*card details.*',
-    'Check each field against your policy. “Yes, show •••789 on my Home Screen only.”', '“Yes, show •••789 on my Home Screen only.”'],
+    'Anyone who sees your Home Screen can read DEMO-789. Show it, mask it or leave it out.', '“Yes, show DEMO-789 on my Home Screen only.”'],
   ['consent', 7, 4, 'checked', 'Optional contacts', 'Allow a|*public search?*',
     'Share only the insurer, country and service for this lookup.', 'Search only if you agree.'],
   ['contacts', 8, 3, 'checked', 'Second check', 'Confirm the|*official site.*',
@@ -194,8 +194,8 @@ async function still(name) {
   } else {
     build(sequence.find(({s})=>s[0]===(name==='tap'?'contacts':'hero')));
     if (name==='hero') {
-      const travel = example('travel','Travel',7,'24 Dec 2026','฿1,290','Destination','Japan');
-      const home = example('home','Home',45,'31 Jan 2027','฿4,650','Property','Apartment');
+      const travel = example('travel','Travel',7,'24 Dec 2026','฿1,290','Policy number','DEMO-204');
+      const home = example('home','Home',45,'31 Jan 2027','฿4,650','Policy number','DEMO-203');
       $('.art').classList.add('stack');
       $('.art').innerHTML = travel+home+template('card');
       $('.sub').textContent = 'Turn any policy into your own home screen card with Claude.';

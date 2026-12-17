@@ -2,14 +2,14 @@
 
 ## Layout and visibility
 
-Use [the template](template.md) for every size. One continuous saturated field, original spot illustration beside the title, event and exact date, one compact light facts grid, then labeled contacts and strong actions. Never generate generic stacked dark panels, a progress slider, scrolling facts or an isolated giant day count. No wallpaper access, logos or remote artwork.
+Use [the template](template.md) for every size. One continuous saturated field, one bundled silhouette beside the approved category title, event and exact date, one compact deep ink facts grid, then labeled contacts and strong actions. Never generate generic stacked dark panels, a progress slider, scrolling facts or an isolated giant day count. No wallpaper access, logos or remote artwork.
 
 - **Restricted** (locked, shared, uncertain, small Apple or neutral-only request) — only “Reminder” and “N days”, “Today”, “Past date” or “No date”. No revealing colors, art, facts, dates on screen, actions or identifiers. If size isolation is uncertain, make every size restricted.
-- **Private Home Screen** — size by usable space after padding and font scaling. Use the policy type's picture and shortcut from [policy types](policy-types.md) only where approved. Render a verified claims link first where supported, otherwise prioritize approved claims text. Phone and email are text only. Never imply a claim was filed. No sample data, dead buttons, fabricated service, unsupported gestures or invented destinations.
+- **Private Home Screen** — size by usable space after padding and font scaling. Use the policy type's picture and shortcut from [policy types](policy-types.md) only where approved. The approved policy number is a core field across all types and private sizes. Show it in full by default with a label, wrap without added punctuation and keep the exact text visible without taps or scrolling. Preserve explicit masking and omission. Free space from extras before changing the core layout. Render a verified claims link first where supported, otherwise prioritize approved claims text. Phone and email are text only. Never imply a claim was filed. No sample data, dead buttons, fabricated service, unsupported gestures or invented destinations.
 
 ## Contrast
 
-Checked neutral pair #FFFFFF on #173247 (13.26:1). Use solid color behind every glyph. Confine highlights and layered geometric art to a separate illustration box.
+Checked neutral pair #FFFFFF on #173247 (13.26:1). Use solid color behind every glyph. Reserve space beside the title for the transparent symbol. The same card field must show around and through its strokes. Match the main silhouette to onField for the same contrast as the title. Cyan and vermilion are decorative. Keep the approved category legible independently of either accent.
 
 For custom colors compute WCAG relative luminance. Divide each sRGB channel by 255. For c ≤ 0.04045 use c/12.92, otherwise ((c + 0.055)/1.055)^2.4. Combine linear channels as 0.2126R + 0.7152G + 0.0722B. Divide lighter luminance plus 0.05 by darker luminance plus 0.05. Require at least 4.5:1 before rounding, including labels and controls. For text over glass or a gradient, measure the worst final composited background behind the text in each size and state. If that can't be checked or fails, use the checked neutral pair.
 

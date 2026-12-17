@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 from test_distribution import NAME, ROOT, ZIP, luminance
@@ -40,7 +41,7 @@ class Template(unittest.TestCase):
 
     def test_resolved_pairs(self):
         pairs = re.findall(r"(#[A-F0-9]{6})/(#[A-F0-9]{6})", self.theme)
-        self.assertEqual(len(pairs), 5)
+        self.assertEqual(len(pairs), 9)
         pairs.extend([("#003B71", "#FF5011"), ("#FFFFFF", "#777777")])
         themes = self.evaluate(f"{json.dumps(pairs)}.map(p=>resolveTheme(...p))")
         for theme in themes:
@@ -48,6 +49,54 @@ class Template(unittest.TestCase):
                 low, high = sorted(luminance(theme[k][1:]) for k in (a, b))
                 self.assertGreaterEqual((high + .05) / (low + .05), 4.5)
         self.assertEqual(themes[-2]["onAccent"], "#000000")
+
+    def test_artwork_contract(self):
+        keys = set("motor health travel home other life motorcycle pet business".split())
+        with ZipFile(ZIP) as archive:
+            guide = archive.read(f"{NAME}/references/policy-types.md").decode()
+            rows = re.findall(r"\| `(\w+)` \|", guide)
+            self.assertEqual(len(rows), 15)
+            self.assertEqual(set(rows), keys)
+            self.assertEqual(set(re.findall(r"\| (\w+) \| #", self.theme)), keys)
+            images = {archive.read(f"{NAME}/assets/{k}.png") for k in keys}
+            self.assertEqual(len(images), len(keys))
+            for png in images:
+                self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+                self.assertEqual(png[25], 6)  # RGBA
+        self.assertEqual(set(self.evaluate("Object.keys(motifs)")), keys)
+
+    def test_vector_foreground_and_transparency(self):
+        symbols = self.evaluate("""Object.keys(motifs).map(key=>
+            ['#003B71','#FFDB84'].map(field=>symbolSVG(key,resolveTheme(field,'#FFFFFF').onField)))""")
+        for pair in symbols:
+            paths = []
+            for svg, color in zip(pair, ('white', 'black')):
+                root = ET.fromstring(svg)
+                self.assertEqual(set(root.attrib), {'viewBox'})
+                self.assertEqual([node.tag for node in root], ['path'] * 3)
+                self.assertEqual(root[0].get('fill'), color)
+                self.assertEqual(root[0].get('fill-rule'), 'evenodd')
+                paths.append([node.attrib['d'] for node in root])
+            self.assertEqual(*paths)
+
+    def test_policy_display(self):
+        cases = [
+            ({}, ""),
+            (dict(policyNumber="   "), ""),
+            (dict(policyNumber=None), ""),
+            (dict(policyNumber=123), ""),
+            (dict(policyNumber="00"), "00"),
+            (dict(policyNumber="00-DEMO /aB.  ๐๙"), "00-DEMO /aB.  ๐๙"),
+            (dict(policyNumber="DEMO-***"), "DEMO-***"),
+            (dict(policyNumber="DEMO-789", policyMode="masked"), "•••789"),
+            (dict(policyNumber="•••789", policyMode="masked"), "•••789"),
+            (dict(policyNumber="ABC", policyMode="masked"), ""),
+            (dict(policyNumber="DEMO-789", restricted=True), ""),
+            (dict(policyNumber="DEMO-789", policyMode="omit"), ""),
+            (dict(policyNumber="DEMO-789", policyMode="unknown"), ""),
+        ]
+        inputs, expected = zip(*cases)
+        self.assertEqual(self.evaluate(f"{json.dumps(inputs)}.map(policyDisplay)"), list(expected))
 
     def test_local_dates(self):
         cases = [

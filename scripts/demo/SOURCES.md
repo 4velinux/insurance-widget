@@ -23,7 +23,7 @@ The second command replaces `docs/demo.mp4` and five files in `docs/images` (loo
 | 6 | Pick a device and consider visibility | [Android](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android) and [Apple](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) widget guidance. This example chooses the Android Home Screen only. |
 | 10.2 | Remove private details | Labels and empty rectangles illustrate removed fields. No text lies underneath them. |
 | 14.4 | Share only the redacted copy | Project privacy guidance and [Claude widget eligibility](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android). |
-| 19.2 | Approve the displayed fields | First confirmation. Compare dates and confirmed amount paid with the policy. The user separately supplies and approves only the fictional last three digits (•••789) for a large Home Screen widget. |
+| 19.2 | Approve the displayed fields | First confirmation. Compare dates and confirmed amount paid with the policy. The user separately supplies and approves the fictional policy number DEMO-789 for a large Home Screen widget. |
 | 24 | Choose whether to allow a lookup | Public search is optional. Only insurer, country and service are needed to find the website. |
 | 28.2 | Approve just the official website | Second confirmation. “Insurer website” illustrates a button label. No live link or verification result is shown. Check the legal entity, domain and service again for each policy. |
 | 33 | Review access and add the widget | [Android setup from chat](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android). Phone shell from 45 seconds into the original demo. The renderer removes the earlier card before compositing. |
@@ -34,7 +34,9 @@ All interactions and policy details are fictional. No device test or live policy
 
 ### README galleries
 
-The expanded cards (`card-*.png`) use the three right-hand panels of `docs/images/tap.png` from commit `01a2a42`. The large widgets (`widget-*.png`) keep the illustrated headers, countdowns and two-column details from the four masked widgets based on `docs/images/cards.png` in `01a2a42`. Four labeled contact rows and two policy actions replace the shortcut buttons. These are standalone stills with neutral labels, masked policy and plate numbers, fictional contact details and a generic property description. The contact rows and actions illustrate the design only.
+The expanded cards (`card-*.png`) use the three right-hand panels of `docs/images/tap.png` from commit `01a2a42`. The large widgets (`widget-*.png`) keep the illustrated headers, countdowns and two-column details from the four original widgets based on `docs/images/cards.png` in `01a2a42`. Four labeled contact rows and two policy actions replace the shortcut buttons. These are standalone stills with neutral labels, full DEMO policy numbers and masked plates, fictional contact details and a generic property description. The contact rows and actions illustrate the design only.
+
+Run `sh scripts/demo/gallery.sh` from the repository root with Git history through public commit `2f03094`, ImageMagick 7, fontconfig and Noto Sans SemiBold. It typesets the seven fictional values using that commit’s public PNGs, retaining all other fields. To reproduce the responsive simulations, follow [Local checks](../../CONTRIBUTING.md#local-checks).
 
 On 17 December 2026, the health payment is due in 12 days, car renewal in 78 days and home renewal in 45 days. Travel cover ends in 7 days. The amounts are previous payments.
 
@@ -63,6 +65,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ## Media review, 17 December 2026
 
 - The original MP4 was 57 seconds with no audio stream. The new silent H.264 export is 1,350 frames at 30 fps, 1920 × 1080. The GIF is 270 frames at 15 fps, 960 × 540. Both decoded through the last frame. The GIF loops indefinitely and its first and last decoded RGB frames match pixel for pixel.
-- Visual and English OCR checks covered the repository stills, poster and sampled animation frames. The new media omits full policy numbers, plate numbers, hotline numbers, email addresses and personal policy records. The masked sample suffix and Pedro’s byline are intentional. The checks sample frames and cannot independently establish provenance.
+- Visual and English OCR checks covered the repository stills, poster and sampled animation frames. The policy numbers are fictional DEMO strings. Plates and contact examples in the galleries remain obscured. The film shows the full sample number and Pedro’s byline. The checks sample frames and cannot independently establish provenance.
 - The text uses solid backgrounds. Calculated white contrast on the health, travel and home panels is 8.37:1, 14.39:1 and 9.85:1 respectively. Ink on lime measures 16.74:1, muted on white 9.14:1 and violet on tint 6.24:1. The white confirmation tick on green measures 5.31:1. These are design calculations for settled frames. Device contrast, scaling and truncation still need testing.
 - The small phone demonstrates placement. The enlarged view carries the payment and cover details. Read holds let viewers check the cloud disclosure, field approvals, lookup decision, website, screen visibility and device access. No live phone or Claude account was used.
