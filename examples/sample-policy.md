@@ -1,22 +1,19 @@
-# Sample policy
+# Synthetic policy exercise
 
-Everything here is made up. Paste it into Claude to try the skill.
+All details are fictional. Paste just the block into Claude after asking for an insurance-card-widget preview for an Android Home Screen. Skip contact lookup for the first run. Ask to include the masked suffix and payment details in the review.
 
 ```text
 ตารางกรมธรรม์ประกันสุขภาพ / HEALTH INSURANCE POLICY SCHEDULE
-Example Insurance Public Company Limited
-
-แบบประกัน / Product name:              Sample Health Plus
-เลขที่กรมธรรม์ / Policy number:          H12-3456789
-ผู้เอาประกันภัย / Insured:               Somchai Sample
-วันเริ่มคุ้มครอง / Effective date:         1 กรกฎาคม 2569
-วันสิ้นสุด / Expiry date:                 30 มิถุนายน 2570
-งวดการชำระ / Payment interval:         รายครึ่งปี (half-yearly)
-วันครบกำหนดชำระเบี้ย / Next due date:    29 ธันวาคม 2569
-เบี้ยประกันภัยรวม / Premium paid:         28,400.00 บาท
-ค่าห้องต่อวัน / Room limit per day:        6,000 บาท
+Example Insurance (fictional), Thailand
+แบบประกัน / Product name: Sample Health Plus
+เลขที่กรมธรรม์ / Policy number: DEMO-789
+วันเริ่มคุ้มครอง / Effective date: 1 กรกฎาคม พ.ศ. 2569
+วันสิ้นสุด / Last covered day: 30 มิถุนายน พ.ศ. 2570
+งวดการชำระ / Payment interval: รายครึ่งปี (half-yearly)
+วันครบกำหนดชำระเบี้ย / Next due date: 29 ธันวาคม พ.ศ. 2569
+เบี้ยประกันภัยรวม / Premium paid: 28,400.00 บาท
 ```
 
-The card should show 29 December 2026 as the due date, because Thai year 2569 is 2026.
+Check the review for **29 December 2026** as next payment, **30 June 2027** as last covered day, **•••789** and **THB 28,400.00**. As of 17 December 2026 payment is due in 12 days (“Due soon”). The actual label changes with the date.
 
-"Example Insurance" doesn't exist, so Claude should report that it can't find official contacts and ask what to do. Name a real insurer to test that step.
+Confirm the details, then confirm the absence of contacts separately. For a second run request contacts. The fictional issuer can't be verified. Expect a stop and an option to use a generic reminder. Never substitute a real insurer for this fictional one.

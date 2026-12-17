@@ -1,29 +1,23 @@
 # Contributing
 
-Thank you for helping. The most useful contribution is an insurer with checked contacts.
+Use synthetic examples only in tests, issues, pull requests, screenshots and demos. Never post a real policy, personal data, tokens or private links.
 
-**Never include a real policy, name or policy number** in an issue, pull request or screenshot.
+## Add a source or policy type
 
-## Add or update an insurer
+- In [insurer sources](plugins/insurance-card-widget/skills/insurance-card-widget/references/insurers.md), link to an official public HTTPS page. Note the country, carrier, service and possible confusion with a different insurer. Leave out stored contact numbers and shortened links. Never place a test call to an emergency line.
+- In [policy types](plugins/insurance-card-widget/skills/insurance-card-widget/references/policy-types.md), choose an optional low-risk fact and an original illustration. Avoid logos and campaign artwork.
+- Keep the default path usable with typed fields, no contacts and no external services beyond Claude. Revisit the [synthetic cases](docs/verification.md) after changing the flow.
 
-1. Open `plugins/insurance-card-widget/skills/insurance-card-widget/references/insurers.md`.
-2. Copy an existing section. Fill in the country, the policy types, and today's date as `Checked`.
-3. Take every contact from the insurer's official website, and put that page in `Source`. If a contact comes from somewhere else, say where.
-4. Open each link and call or message each channel if you can. A wrong emergency number is the worst mistake this project can make.
-5. Write "Not found" rather than guess.
-6. Add the insurer to the table in `README.md`.
+## Local checks
 
-Don't add logos, campaign photos or copied card designs.
+Use a POSIX shell, Python 3.9+ with its standard library and Claude Code for manifest checks. There is no zip CLI dependency.
 
-## Add a policy type
-
-Add a row to `references/policy-types.md` and to the table in `README.md`.
-
-## Before you open a pull request
-
-```bash
+```sh
 claude plugin validate .
+claude plugin validate plugins/insurance-card-widget
 ./scripts/package.sh
+python3 -B -m unittest discover -s tests -v
+git diff --check
 ```
 
-The script rebuilds `dist/insurance-card-widget.zip` from the skill folder.
+The packager replaces the ZIP only after a successful build. Commit the rebuilt `dist/insurance-card-widget.zip` alongside skill edits. If adding a reference, link it from the skill and include it in the explicit file list in `scripts/package.py`. Keep the skill upload Markdown-only. The ZIP holds the skill directory, not the plugin manifests, tests or media.

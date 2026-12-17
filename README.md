@@ -1,151 +1,151 @@
 # Insurance card widget
 
-Turn an insurance policy into a practical home screen card, with Claude. It works with any insurer.
+Check **when your next payment is due, how much you’ve paid and when cover ends** without digging through old emails.
 
-![Three insurance cards for travel, home and car](docs/images/hero.png)
+Give Claude a few details or a redacted policy from any insurer to make a Home Screen card. You can also add verified insurer contacts after you review them.
 
-Each card shows the product name, policy number, due date and amount paid. The insurer's phone, LINE, email and website are one tap away.
+![Illustrated Home Screen card showing a payment due in 12 days on 29 December 2026, with the amount paid and cover end date shown separately.](docs/images/hero.png)
 
-> **Status: beta.** The images and video are design previews with sample data. The skill hasn't been tested on a range of real policies and phones yet. Reports are welcome in [issues](../../issues).
+[Watch the 45-second silent demo](docs/demo.mp4) · [Open the 18-second GIF](docs/images/demo.gif)
 
-## See it work
+[Set up Claude](#set-up-claude-once) · [Try a sample](#try-a-sample) · [Android](#android) · [iPhone or iPad](#iphone-or-ipad)
 
-![Animated demo: share a policy, check the details, check the links, add the widget](docs/images/demo.gif)
+The illustrations use fictional policy details and a real insurer’s website. Layouts and controls vary by device.
 
-[Watch the full demo video (57 seconds, no sound)](docs/demo.mp4)
+## Set up Claude once
 
-## What you need
+Custom widgets are in beta on **Claude Pro, Max and Ultra** personal plans. Use the latest Claude app and check your device.
 
-- A Claude Pro, Max or Ultra plan. Home screen widgets are in beta on these plans.
-- The latest Claude app on Android 12 or later, or iOS 26.4 or later.
-- Your policy as a PDF, email, photo or text.
+- **[Android](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android)** · Android 12+ with Android System WebView 140+.
+- **[iPhone or iPad](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios)** · iOS 26.4+ or iPadOS 26.4+.
 
-## Install
+On the web or desktop, sign in with the same Claude account you use on your phone.
 
-**From this repository**
+1. In **Settings → Capabilities**, turn on [Code execution and file creation](https://claude.com/docs/skills/overview) (also called **Create and edit files**).
+2. Open [Plugins](https://claude.ai/plugins) and choose **Add → Add marketplace**. Enter `4velinux/insurance-widget`.
+3. Review the [skill instructions](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md) and add **insurance-card-widget**. You can now use the skill in [mobile chats](https://claude.com/docs/plugins/overview).
 
-1. In Claude on the web or desktop, open **Plugins** from the sidebar, or go to [claude.ai/plugins](https://claude.ai/plugins).
-2. Choose **Add**, then **Add marketplace**.
-3. Enter `4velinux/insurance-widget`.
-4. Open **insurance-card-widget** and add it.
+<details>
+<summary>Prefer to upload just the skill?</summary>
 
-The skill is then available in your chats on web, desktop and mobile.
+After step 1, skip the marketplace. Download the [skill ZIP](dist/insurance-card-widget.zip) and leave it zipped. In **Customize → Skills** (or **Plugins**), select **Add → Upload skill**. If that option is missing, use [Upload plugin](https://claude.com/docs/skills/how-to#upload-the-skill). Select the ZIP and make sure the skill is enabled.
 
-**As a single skill**
+</details>
 
-Download [`insurance-card-widget.zip`](dist/insurance-card-widget.zip) and upload it as a skill in Claude.
+## Try a sample
 
-**In Claude Code**
+Open a regular chat in the Claude mobile app. Widgets don’t work in incognito mode. Pick either fictional example and replace Android with your device.
 
-```bash
+**Anthropic processes messages and uploads in the cloud.** You can try the whole flow without sharing a policy or connecting your inbox.
+
+### Just a date
+
+```text
+Use insurance-card-widget.
+Make me a widget for my
+Android Home Screen.
+Payment due 30 June 2027.
+Show only “Reminder” and
+the days left.
+Ask me to approve the date.
+Then ask if I want to skip
+contacts. Don’t search online.
+```
+
+Claude should **pause twice**. First, check that 30 June is the payment deadline. Then confirm you want no contacts.
+
+Look for a card showing **Reminder** and the days left. On 23 June 2027 it would read **Reminder · 7 days**.
+
+### A car insurance card
+
+Use a larger widget for details you’re comfortable showing on your screen.
+
+```text
+Use insurance-card-widget.
+Make a large car insurance
+widget for my private
+Android Home Screen.
+I paid THB 4,800 last month.
+Next payment due 1 June 2027.
+Cover ends 31 August 2027.
+Ask me to approve the fields.
+Then ask me to confirm that
+I want no contacts.
+```
+
+The card should show **THB 4,800 paid**, **payment due 1 June** and **cover through 31 August**. Check that Claude hasn’t assumed you owe another THB 4,800.
+
+**No widget?** Check your [setup](#set-up-claude-once) and chat mode. If widget creation is unavailable, ask for a dated text preview and a prompt to try in the app. The preview won’t update or install on your phone.
+
+## Add the custom widget
+
+Choose the card you just made. Claude’s new-chat shortcut opens a conversation instead.
+
+### Android
+
+1. On the card in chat, review any access request. Tap **Allow** only if you expect that access. This reminder needs no connected apps, location or scheduled tasks.
+2. Pick a size, tap **Add to home screen** and confirm.
+
+If you’re adding it later, hold the Home Screen, open **Widgets → Claude → Widget** and choose your card.
+
+Use this widget on the Home Screen only. Your launcher can read the widget and use its controls.
+
+### iPhone or iPad
+
+1. Open Claude once so the widget reaches your device.
+2. Hold the Home Screen and tap **Edit → Add Widget → Claude**.
+3. Swipe to **Widgets** in the size you want. Tap **Add Widget**, then **Choose**, select your card and tap outside.
+
+Small widgets can also appear in StandBy, CarPlay or on the iPad Lock Screen. Check each size and what’s visible while locked. Use only **Reminder** and a countdown on small, shared or locked displays.
+
+## Make a card for your policy
+
+Choose one policy from any insurer. Type only the fields you want or share a permanently redacted excerpt from an email, photo or PDF. You can leave out the policy number entirely. See the [Thai and English sample](examples/sample-policy.md).
+
+- **Choose what’s visible.** On a private Home Screen, add the insurer, amount paid with currency, next payment date or last day of cover. Anyone nearby can read or photograph these details. On shared screens, stick to a neutral label and countdown. Don’t rely on automatic hiding.
+- **Want the claims phone number?** If you opt in, Claude can check the insurer’s public website. Review the source, then approve only the verified contacts you want on the card.
+- **Check the card at renewal.** Verify dates and amounts. Keep your policy as proof of cover. Refreshes can lag. Return to the original chat for changes and repeat both approvals. Where available, **Mark as paid** updates the reminder only. It makes no payment.
+
+Your Claude account settings and retention rules apply. This project runs no server. The skill instructs Claude to skip inbox searches and keep policy details out of other AI and document services. Decline unexpected permissions.
+
+<details>
+<summary>Using an email excerpt, photo or PDF</summary>
+
+Share only a permanently redacted excerpt. Remove names, addresses, policy and ID numbers, bank or card details, beneficiaries, medical information, barcodes, QR codes, hidden text and metadata. Never share passwords. If you’re unsure what remains, type the date instead.
+
+</details>
+
+<details>
+<summary>Optional public lookup for insurer contacts</summary>
+
+On a private, larger Home Screen card, you can request a public lookup using only the insurer’s name, country and service. Check the insurer’s legal name, official source and final domain before the second approval. Verify emergency numbers independently against your policy. Approve only entries marked **Verified**. If Claude can’t confirm the insurer, correct it, try later or choose a generic reminder without contacts.
+
+Phone and email appear as text. Supported website and chat buttons open HTTPS pages with their own privacy practices. [See a sample approval](docs/images/tap.png) or [browse Thai insurer sources](plugins/insurance-card-widget/skills/insurance-card-widget/references/insurers.md).
+
+</details>
+
+<details>
+<summary>What stays on your devices and in Claude</summary>
+
+Claude limits sharing, but the widget can appear on your other signed-in devices. Removing it from the Home Screen leaves the artifact and chat. Deleting the artifact can still leave copies in chat. Changes entered in the widget don’t sync or get backed up and can disappear on sign-out.
+
+</details>
+
+## Claude Code
+
+For a static preview, run these commands in your terminal. This local install doesn’t add the plugin to your Claude app account or put a widget on your phone.
+
+```sh
 claude plugin marketplace add 4velinux/insurance-widget
 claude plugin install insurance-card-widget@insurance-card-widget-marketplace
 ```
 
-Claude Code can load the skill, but widgets are made in the Claude app.
+Start a fresh Claude Code session, run `/insurance-card-widget:insurance-card-widget` and request a text preview with the [sample policy](examples/sample-policy.md).
 
-## Use it
+---
 
-1. Start a chat in the Claude app and attach your policy, or paste the text.
-2. Ask: **"Make an insurance card widget for my Android phone"** (or iPhone).
-3. **Check the details.** Claude shows every field and where it found it. Correct anything that's wrong.
-4. **Check the links.** Claude shows every link and number with its source. Open each one, and compare the emergency number with your policy.
-5. Claude builds the widget. Add it to your home screen from the Claude app.
+[Policy types](plugins/insurance-card-widget/skills/insurance-card-widget/references/policy-types.md) · [Checks and device test plan](docs/verification.md) · [Report an issue](https://github.com/4velinux/insurance-widget/issues) (fictional data only) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-Nothing is built until you confirm both the details and the links.
+Independent project by Pedro. No endorsement by Anthropic or any insurer.
 
-Other things you can ask:
-
-- "Here's my renewal email. Update the due date and amount on my card."
-- "Make one wallet card for my car, health and travel policies."
-- "Use this photo of my policy page."
-
-To try it without a real policy, use [examples/sample-policy.md](examples/sample-policy.md).
-
-![Four insurance cards in a row](docs/images/cards.png)
-
-## Supported policies
-
-![Fourteen policy types, each with its own picture](docs/images/types.png)
-
-| Type | Useful extra on the card | Shortcut |
-|---|---|---|
-| Health | Room limit or cover end | Network hospitals |
-| Group health | Member number | Network hospitals |
-| Critical illness | Sum insured | Claims |
-| Personal accident | Medical limit | Network hospitals |
-| Life | Sum insured | Claims |
-| Savings and annuity | Maturity date | Policy services |
-| Car | Plate number | Garages and roadside help |
-| Compulsory motor (Por Ror Bor) | Plate number | Claims |
-| Motorbike | Plate number | Garages |
-| Travel | Destination or cover end | 24-hour assistance |
-| Home and contents | Property nickname | Report damage |
-| Pet | Pet's name | Vets |
-| Device | Model | Repair center |
-| Anything else | You choose | Claims |
-
-## Supported insurers
-
-Any insurer works. These already have checked contacts, so setup is quicker:
-
-| Insurer | Country | Last checked |
-|---|---|---|
-| FWD Life Insurance | Thailand | 17 December 2026 |
-| Roojai | Thailand | 17 December 2026 |
-| AXA Insurance | Thailand | 17 December 2026 |
-
-For others, Claude searches the insurer's official site and asks you to confirm what it finds. [Add an insurer](CONTRIBUTING.md) to help the next person.
-
-## How links are checked
-
-- Links and numbers come from the insurer's official website first.
-- Links inside an email aren't trusted, because emails can be faked. They're used only if they match the official site.
-- Each one is marked **Verified**, **Found elsewhere**, **Couldn't check** or **Not found**.
-- You open them and confirm before anything is built.
-
-Contacts change. Always check the emergency number against your own policy.
-
-## Privacy
-
-- **What you share goes to Claude.** A PDF, email or photo you add to the chat is sent to Anthropic to be read, under the terms and settings of your Claude account. It isn't processed only on your device.
-- Cover your ID number, address and medical details first, or type the fields instead.
-- The skill tells Claude not to store ID, passport, bank or card numbers, beneficiaries or medical details.
-- The widget is private to your Claude account and can't be shared. This project has no server and collects nothing.
-- Never post a real policy in an issue or pull request.
-
-## Limits
-
-- Website and LINE open directly. Call and Email show the number or address, because Claude widgets can't open the dialer or mail app.
-- Claude widgets don't run on Apple Watch.
-- "Mark as paid" changes only the card. It doesn't pay your insurer.
-- The glass look is painted inside the card. It doesn't blur your wallpaper.
-
-## What tapping shows
-
-![The widget, and contact screens for FWD, Roojai and AXA](docs/images/tap.png)
-
-## What's in this repository
-
-```text
-.claude-plugin/marketplace.json     Lets Claude install from this repository
-plugins/insurance-card-widget/      The plugin
-  skills/insurance-card-widget/
-    SKILL.md                        The steps Claude follows
-    references/insurers.md          Checked contacts for each insurer
-    references/policy-types.md      What each policy type shows
-    references/design.md            The glass design
-dist/                               The skill as one file to upload
-docs/                               Images, GIF and video
-examples/                           A made-up policy to try
-```
-
-## Logos and trademarks
-
-This is an independent project. It isn't affiliated with, sponsored by or endorsed by any insurer or Anthropic. Insurer names are used only to say whose policy a card describes. Logos aren't included, because they belong to their owners. All artwork here is original.
-
-A card isn't an official insurance card or proof of cover. Your policy document always decides what's covered.
-
-## License
-
-[MIT](LICENSE)
+If this helped you, [support my open-source work on Ko-fi](https://ko-fi.com/psavasp).

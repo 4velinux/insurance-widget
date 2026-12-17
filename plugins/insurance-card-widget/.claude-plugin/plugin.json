@@ -1,9 +1,9 @@
 {
   "name": "insurance-card-widget",
-  "version": "0.1.0",
-  "description": "Turn an insurance policy into a practical home screen card, for any insurer",
+  "version": "0.2.0",
+  "description": "Review policy details and prepare a personal card preview or a widget in a supported Claude app",
   "author": { "name": "4velinux" },
   "repository": "https://github.com/4velinux/insurance-widget",
   "license": "MIT",
-  "keywords": ["insurance", "widget", "android", "iphone", "thailand"]
+  "keywords": ["insurance", "widget", "android", "iphone", "ipad", "thailand"]
 }

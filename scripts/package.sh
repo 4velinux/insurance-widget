@@ -1,9 +1,7 @@
-#!/usr/bin/env bash
-# Rebuilds the uploadable skill file from the skill folder.
-set -euo pipefail
-cd "$(dirname "$0")/.."
-root="$PWD"
-rm -f dist/insurance-card-widget.zip
-cd plugins/insurance-card-widget/skills
-zip -qrX "$root/dist/insurance-card-widget.zip" insurance-card-widget
-echo "Built dist/insurance-card-widget.zip"
+#!/usr/bin/env sh
+set -eu
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Install Python 3.9 or later to package the skill." >&2
+    exit 1
+fi
+exec python3 "$(dirname "$0")/package.py"

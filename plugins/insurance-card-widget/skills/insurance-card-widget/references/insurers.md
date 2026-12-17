@@ -1,49 +1,13 @@
-# Checked insurers
+# Finding insurer contacts
 
-Contacts found on public pages. Check again if the date is more than 90 days old, and always let the person confirm them.
+These Thai examples are starting points for public research, never a cache of approved contacts. The same process works for other countries. If the person opts out, skip all lookups.
 
-Not affiliated with or endorsed by any insurer.
+1. Match the carrier's legal name, jurisdiction and policy line. Confirm domain ownership independently, for example with the insurance regulator's register. A sales brand can serve multiple underwriters.
+2. Open the official service page. Check the exact purpose, hours, language and whether a number works abroad. Distinguish emergency assistance, claims and general support. Never invent an international equivalent.
+3. Verify each destination again and follow steps 3 and 4 in the skill. If a page fails, do not substitute a search result, old number or unofficial directory.
 
-## FWD Life Insurance, Thailand
-
-Checked: 2026-12-17. Good for: health, critical illness, life, savings.
-
-| Button | Value | Source |
-|---|---|---|
-| Website | https://www.fwd.co.th/en/ | Official site |
-| Phone | 1351, daily 8:00 to 20:00 for agents | https://www.fwd.co.th/en/claims/ |
-| LINE | @FWDThailand, https://lin.ee/TBXGzks | Link from the official site; ID from press coverage |
-| Email | Not found: no general customer address | |
-| Claims | https://www.fwd.co.th/en/claims/ | Official site |
-| Hospitals | https://www.fwd.co.th/en/hospital-network/ | Official site |
-
-## Roojai, Thailand
-
-Checked: 2026-12-17. Good for: car, motorbike, compulsory motor, personal accident, critical illness (cancer), travel.
-
-| Button | Value | Source |
-|---|---|---|
-| Website | https://www.roojai.com/en/ | Official site |
-| Phone, car claims and roadside | 02 080 9194, 24 hours | https://www.roojai.com/en/claim |
-| Phone, accident and medical | 02 080 9197 | https://www.roojai.com/en/hospital |
-| Phone, English | 02 080 9196 | https://www.roojai.com/en/contact-us/ |
-| Phone, travel claims | +66 2 080 9194, press 3 | https://www.roojai.com/en/claim |
-| LINE | @roojai, https://line.me/ti/p/%40roojai | Official site |
-| Email | claim@roojai.com, claim notifications | https://www.roojai.com/en/contact-us/ |
-| Claims | https://www.roojai.com/en/claim | Official site |
-| Garages | https://www.roojai.com/garage/?lang=en | Official site |
-| Hospitals | https://www.roojai.com/en/hospital/ | Official site |
-
-## AXA Insurance, Thailand
-
-Checked: 2026-12-17. Good for: travel, car, home, health, personal accident.
-
-| Button | Value | Source |
-|---|---|---|
-| Website | https://www.axa.co.th/en/ | Official site |
-| Phone | +66 2 118 8111, 24 hours, roaming rates apply abroad | https://www.axa.co.th/th/personal/travel-insurance |
-| LINE | @AXAThailand, https://line.me/ti/p/%40ved1579k | Link from the official site |
-| Email | axathai@axa.co.th | AXA's official LINE page |
-| Claims | https://www.axa.co.th/th/claims | Official site |
-
-AXA has several companies in Thailand. Check that the policy names AXA Insurance before using these.
+| Public starting point | What to distinguish |
+|---|---|
+| [FWD Thailand claims](https://www.fwd.co.th/en/claims/) | Check FWD Life and the correct claims service and hours. |
+| [Roojai Thailand contacts](https://www.roojai.com/en/contact-us/) | Match the policy's carrier and servicing arrangement. Check language and claims versus roadside assistance. |
+| [AXA Thailand travel](https://www.axa.co.th/th/personal/travel-insurance) | [AXA Insurance and Krungthai-AXA Life](https://www.axa.co.th/en/be-our-agent) are different companies. Never transfer contacts between them. |

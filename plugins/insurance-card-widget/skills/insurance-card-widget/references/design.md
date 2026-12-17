@@ -1,39 +1,30 @@
-# Glass design
+# Card design
 
-The person has asked for a glass look. When a widget builder asks for a named manner, it is glass.
+## Layout and visibility
 
-Home screen widgets can't blur the wallpaper behind them. Paint the glass with gradients and translucent panels inside the card.
+Build a glass effect with a diagonal gradient, a pale highlight and an original translucent shape for the policy type. Keep decoration away from text. No wallpaper access or insurer artwork. Try deep teal to aqua for home, navy to blue for motor, or plum to lilac for other types.
 
-## Parts
+Use the smallest amount of approved information that fits. Test larger text and truncation. Leave optional rows out before shrinking text. Never add fields to fill space.
 
-- **Ground:** diagonal gradient in the insurer's main color, dark at top left to light at bottom right. One soft accent glow at bottom right, one faint light streak.
-- **Head:** insurer name in strong type, policy type under it, product name, then the large countdown with its label. The picture sits on the right.
-- **Facts panel:** white at about 82% opacity, fine white edge, corner radius 20, near-black text. First a thin bar for how much of the policy period has passed, then policy number, due date, amount paid and the useful extra.
-- **Buttons:** Call, LINE, Email, Website. Call is solid white with dark brand-colored text. The others are dark glass: black at about 35%, fine white edge, white text.
-- **Picture:** pale translucent shape, white edge, one highlight, one accent.
+- **Restricted** (locked, shared, uncertain or small Apple layout) — “Reminder” and “N days”, “Today”, “Past date” or “No date”. Use a plain shape. No other facts, actions, revealing colors or identifiers.
+- **Small Android Home Screen** — approved label and countdown.
+- **Medium or wide Home Screen** — add absolute date, product and masked suffix only when approved.
+- **Large Home Screen** — room for an optional fact, confirmed amount paid and approved contacts. Use descriptive labels such as “Claims phone”. Show phone and email as text. Offer HTTPS buttons for verified web or chat pages only if supported. The app may ask before opening them.
 
-White text needs at least 4.5 to 1 contrast where it sits. Darken the gradient under the words, above all for orange, yellow and light blue.
+## Contrast
 
-## Colors
+For predictable contrast place all text on solid panels. Use #FFFFFF on #2B2736 or the reverse (14.52:1). Leave the gradient visible around the panels.
 
-| Insurer | Dark | Main | Light | Accent |
-|---|---|---|---|---|
-| FWD | #8E3306 | #C9560F | #F79A4B | #FFD9B0 |
-| Roojai | #072C5E | #0E57A3 | #3F93E0 | #FF6A2B |
-| AXA | #0A0F5C | #1B2AA6 | #5468F0 | #FF5A6A |
-| Neutral | #2B2736 | #57506B | #9C93B8 | #D9D2EA |
-| Neutral, home | #053532 | #0B7068 | #52C2B2 | #FFC56B |
+For custom colors compute WCAG relative luminance. Divide each sRGB channel by 255. For c ≤ 0.04045 use c/12.92, otherwise ((c + 0.055)/1.055)^2.4. Combine linear channels as 0.2126R + 0.7152G + 0.0722B. Divide lighter luminance plus 0.05 by darker luminance plus 0.05. Require at least 4.5:1 before rounding, including labels and controls. For text over glass or a gradient, measure the worst final composited background behind the text in each size and state. If that can't be checked or fails, use the solid pair.
 
-## Sizes
+At handover report the minimum ratio and colors tested, distinguishing calculated design contrast from actual rendered measurements. Never claim a screen test without one. For plain text previews say contrast depends on the viewer.
 
-- **Small:** insurer, countdown, label, policy number.
-- **Medium or wide:** product name, countdown, picture, policy number, due date, amount paid.
-- **Large:** everything, with the bar, the useful extra and the four buttons.
-- **Lock screen (iPhone):** insurer, countdown, last three characters of the policy number.
+## Dates and payment
 
-## Countdown
+Use local calendar days, recalculated on refresh. Refresh may lag. Keep the absolute date visible where safe. Give textual status, independent of color.
 
-- Count whole local days and recalculate at midnight.
-- Show the sooner of the next payment and the end of cover.
-- Within 30 days add "Due soon", within 7 days "Due this week", past due "Overdue". Ended cover says "Cover ended". Never use color alone.
-- "Mark as paid" moves the due date on by the confirmed payment interval and offers Undo. It changes only the card and pays nothing.
+1. If the confirmed last covered day has passed, show “Cover ended”. On that day use “Cover ends today”. Ask if the end boundary is unclear.
+2. Otherwise select the earlier of unpaid due date and cover end. For ties show both events. With neither, show “No date”. Paid in full removes the payment event only.
+3. For payment use “Overdue” for past dates, “Due today”, “Due this week” for 1–7 days, “Due soon” for 8–30 and “Due in N days” beyond. For future expiry say “Cover ends in N days”. In restricted mode substitute only the neutral labels above.
+
+Offer “Mark as paid” only where supported on an unrestricted layout with confirmation and Undo. It updates the card alone and pays nothing. Ask for the actual amount and currency or omit the old amount. Preview and confirm the next date from the known interval. Ask for an explicit date for irregular schedules, month-end ambiguity or missing intervals. Never roll past cover end or invent another installment for a final payment. Undo restores both date and amount. If unsupported, offer an update through the original chat and repeat both approvals.
