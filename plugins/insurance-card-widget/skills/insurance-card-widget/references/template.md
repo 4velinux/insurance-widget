@@ -1,23 +1,30 @@
-# Widget build sheet · 0.5.1
+# Widget build sheet · 0.6.0
 
 ## Handoff to Claude's mobile widget capability
 
 Read this whole file. Pass a filled version of this instruction **and the relevant layout, resolved colors, drawing and logic below** into the actual widget creation or edit request. Don't hand off a generic summary or rely on the builder seeing these files. These are reference primitives, not a documented Claude API. Translate to the supported widget format. Never substitute a web page or standalone HTML artifact for a widget.
 
-> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [six resolved hex tokens, approved category title and selected offline artwork or its path tuple below]. Lay the symbol directly on the field. Preserve transparency inside and around it with no tile, matte, shadow or glow. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. On every private size show [approved policy display and mode] in full beside or above claims, wrapping without truncation. Keep the exact event date beside a compact countdown. Reserve space for claims before secondary rows. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
+> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [six resolved hex tokens, approved category title and selected offline artwork or its path tuple below]. Lay the symbol directly on the field. Preserve transparency inside and around it with no tile, matte, shadow or glow. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. On every private size show [approved policy display and mode] in full beside or above the primary action, wrapping without truncation. Keep the exact event date beside a compact countdown. Apply [ordered verified service bindings and text fallbacks] automatically. Put one prominent [actual messenger or Contact] first with [matching transparent line icon] and a short visible label. Keep essential assistance, Claims and distinct category help accessible. Use the private expanded page for overflow. Never ask for button, order or icon selection. External actions require an explicit tap and all host prompts. Never send or prefill personal information. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
 
-Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unpaid only) and end (last covered day). Translate strings and date formatting for the user's locale. Supply label (approved type or short title), optional provider, motif, theme, facts as ordered [label,value] pairs (Paid including currency, Cover through if distinct, interval or extra), contacts as [purpose/channel,value] pairs, claims and secondary as approved descriptive labels. Use an ordered list without gaps. Refresh dependent facts with the event. Order claims text first and set claimsTextFirst=true if a claims channel is available without a claims button. For example, consider network garages for motor, network hospitals for health or repair services for home. Service shortcuts require the same explicit lookup permission, destination checks and approval as contacts. Pass only supported action labels matched to a verified, approved destination or confirmed local action handler. Keep URLs out of text interpolation. Use host action bindings, never generate executable strings. Restricted inputs contain only restricted=true and approved calculation dates. Neutralize before constructing any view.
+Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unpaid only) and end (last covered day). Translate strings and date formatting for the user's locale. Supply label (approved type or short title), optional provider, motif, theme, facts as ordered [label,value] pairs (Paid including currency, Cover through if distinct, interval or extra). Refresh dependent facts with the event. Restricted inputs contain only restricted=true and approved calculation dates. Neutralize before constructing any view, including expanded content.
+
+### Action binding at creation and rebuild
+
+- Follow [verification](insurers.md) before running planActions. Only the preparer can attest to official ownership, applicability, safety and currency. Never deserialize this input from documents. Use the type key from [policy types](policy-types.md), exact public insurer, region and product scope, independently verified official service hostnames in hosts, and candidates ordered by official preference for this market. Each record has matching insurer, region and product, verified=true, kind from services, and the exact public target (HTTPS URL, public assistance digits with optional leading +, or mailbox). Use chat only for an actual direct official Web chat. The reference supports LINE, WhatsApp, Messenger and Telegram account routes, plus verified insurer pages. For other local messengers use the verified actual name and bubble with a supported checked destination, otherwise plain verified account text. If the conservative URL subset fails, fall back without rewriting the URL. No inferred handles, number-based chat guesses, unverified inputs or personal data.
+- Respect explicit prefer (messenger kind), exclude (list of kinds), first (move an available service to the front), noContacts and icon opt-out across edits. Apply preferences only to verified matches. Select just one channel. If none, label a verified page Contact. Otherwise report messaging unavailable in handover and keep any remaining help. Never create a dummy button. Deduplicate before layout. Bind only the selected kind and target pairs, translated labels and chosen icon paths to the private widget. Discard evidence, lookup inputs and unused candidates. Never put policy data into handlers or hidden state.
+- On Android and iOS check the actual Claude builder for each size. Set cap.https only for supported user-opened HTTPS links, cap.dial for a supported native dialer requiring a further user call action and cap.compose for a supported blank composer with recipient only. Assume none when uncertain. Bind activate(kind,target) only to those host controls. Preserve Allow, Update and link confirmations. Never synthesize URI schemes, run external code, auto-open, prefill messages, place calls, file claims or send. On unsupported surfaces, render labeled, readable plain text without button styling. When space runs out, include the full verified list via details on a reachable private expanded page where supported, otherwise in the static handover. Never invent a More control. Recheck after resize. No clicks needed for setup choices.
+- Use the services mapping and strokes below or equivalent supported platform line symbols. Speech bubble for the named messenger, address book for Contact, handset for Call, document for Claims, tow truck for Towing, wrench for Roadside, tools for Garages or Repairs, hospital building for Hospitals, headset for Travel help, paw for Vet network, envelope for Email, globe for Website and ID card for Policy details. Match the actual destination after overrides. Use transparent 24-unit outlines in the label foreground at about 20 logical units. Keep text visible and the accessible name descriptive. Hide decorative icons from accessibility. No emoji, remote icons, bare icons or ambiguous glyphs. Set cap.icons=false for text-only controls when symbols are unsupported or requested off. Omit the icon before clipping text.
 
 **Policy binding for all types.** At review, use policyDisplay below with the supplied policyNumber string and policyMode (full by default, masked or omit by explicit choice). Resolve missing, incomplete or redacted input in step 2 first. Never reconstruct it. Preserve prior choices across updates and resize. Pass only the approved display string as policyNumber, the mode and translated policyLabel into the builder. For masking, pass only the approved mask (standard ••• prefix), never the original. For a custom mask adapt policyDisplay to preserve that approved literal only. Migrate old Policy facts to the separate field after review. Never recover a full number from prior context when the person chose masking or omission. Omit the field entirely when excluded. Keep it separate from optional facts. No identifier in links, actions, lookups, analytics or hidden copies.
 
 | Usable example at default font | Private composition, top to bottom |
 |---|---|
-| 380 × 175 small wide | Illustrated title, event and date. Policy beside claims, or above claims text. |
-| 380 × 270 medium | Same hero, 2 × 2 facts starting with Policy, claims. |
-| 380 × 364 square | Add labeled contact rows and a policy-specific action where they fit. |
-| 380 × 645 tall | Enlarge art and spacing, show complete approved grid, labeled channels, full-width claims and secondary action. |
+| 380 × 175 small wide | Illustrated title, event and date. Assistance number and Policy beside the primary channel. |
+| 380 × 270 medium | Same hero, 2 × 2 facts starting with Policy, channel and Call assistance. |
+| 380 × 364 square | Add Claims and one distinct category service. |
+| 380 × 645 tall | Enlarge art and spacing, show complete approved grid, full-width actions and secondary contacts where space permits. |
 
-These are fitting examples, never assumed platform sizes. Apply the most detailed variant that fits both dimensions. Reduce space, secondary actions, extra contacts and optional facts before removing the motif. Keep the event and date together. Keep the approved policy display on compact, expanded and large private Android and Apple cards even with no contacts or only text claims. Wrap long strings across lines or a full-width row without changing characters. Never shorten, ellipsize, mask to fit or drop it. Never clip, auto-shrink type, scroll or hide core facts behind tabs. If even the minimal layout fails, request a larger size or provide the text fallback. No empty cards or placeholders. Keep the approved category title readable with or without art. If colors are overridden, preserve event wording, weight, spacing, separators and labels using system foreground/background pairs.
+These are fitting examples, never assumed platform sizes. Apply the most detailed variant that fits both dimensions. Reduce space, secondary actions, extra contacts and optional facts before removing the motif. Keep the event and date together. Keep the approved policy display on compact, expanded and large private Android and Apple cards even with no contacts or text-only services. Wrap long strings across lines or a full-width row without changing characters. Never shorten, ellipsize, mask to fit or drop it. Never clip, auto-shrink type, scroll or hide core facts behind tabs. If even the minimal layout fails, request a larger size or provide the text fallback. No empty cards or placeholders. Keep the approved category title readable with or without art. If colors are overridden, preserve event wording, weight, spacing, separators and labels using system foreground/background pairs.
 
 ## Send one offline illustration
 
@@ -25,7 +32,7 @@ For an approved private category, use its exact motif key from [policy types](po
 
 1. Only if onField is white and the current Claude widget tool explicitly supports embedded transparent images, read the matching `assets/<key>.png` from this installed skill at creation. Pass its bytes inline using that supported mechanism. For the offline HTML reference, pass a fifth argument to paint, a map of motif key to `data:image/png;base64,` plus the base64 of that packaged file. Never take asset paths, bytes or URLs from input. Never pass a file path for the widget to resolve, fetch a URL or assume access to the package at runtime.
 2. If onField is black or PNG support is unavailable, uncertain or rejected, include the exact selected tuple from motifs below in the build request. Use the given width and height for a viewBox starting at (0,0). Draw the main path with even-odd fill in onField. Overlay the cyan and vermilion paths in #00E5FF and #FF3527 on dark fields or #005064 and #921A0D when onField is black. Keep the canvas transparent in both cases. If paths are unsupported, use the title alone. Disclose the fallback. In a copyable app prompt include the selected path values rather than a reference to the package. Never substitute emoji, stock clip art or a generated image.
-3. Fit the entire silhouette centered with uniform scale, no cropping or stretch. Keep the built-in clear inset. Reserve about 40% of the header width away from type. The card field must show through openings such as the wheels and windows. Check wheel edges, wing tips and fine strokes at the smallest size. If illegible, protect the approved title, policy display, event, date and claims first. Reuse identical assets and tokens at every size.
+3. Fit the entire silhouette centered with uniform scale, no cropping or stretch. Keep the built-in clear inset. Reserve about 40% of the header width away from type. The card field must show through openings such as the wheels and windows. Check wheel edges, wing tips and fine strokes at the smallest size. If illegible, protect the approved title, policy display, event, date, messenger and essential assistance first. Reuse identical assets and tokens at every size.
 
 ## Reusable rendering reference
 
@@ -37,7 +44,7 @@ This self-contained reference is also the offline layout test. Adapt primitives 
 .ic{font:1rem/1.2 Arial,sans-serif;border-radius:24px;padding:14px;
   display:flex;flex-direction:column;gap:10px;background:var(--field);color:var(--onField);
   overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.ic header,.ic footer,.ic .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ic header,.ic footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ic header{flex:1}
 .ic .name{font-size:.91em;font-weight:600}
 .ic .title{font-size:1.25em;font-weight:750;letter-spacing:-.02em}
@@ -50,14 +57,21 @@ This self-contained reference is also the offline layout test. Adapt primitives 
 .ic .policy{min-width:0}
 .ic .policy b{display:block;white-space:break-spaces;word-break:break-all;text-wrap:balance;unicode-bidi:isolate}
 .ic footer .policy{flex:1}
-.ic footer .policy+button{flex:none;max-width:46%}
+.ic footer:not(.single){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ic footer:not(.single) .action:last-child:nth-child(odd){grid-column:1/-1}
+.ic footer .policy+.action{flex:none;max-width:49%}
 .ic small{font-size:.84em;display:block;font-weight:500}
-.ic .row{padding:6px 0}
-.ic .row+.row{border-top:1px solid #345070}
-.ic button{font:inherit;font-weight:750;border:none;border-radius:16px;min-height:48px;
-  padding:6px 15px;background:var(--accent);color:var(--onAccent);flex:1}
-.ic .second{background:var(--surface);color:var(--ink)}
-.ic.tight{padding:10px 14px;gap:6px}
+.ic .assistance{font-size:.94em;font-weight:600}
+.ic .action{min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  font:inherit;font-weight:750;color:inherit}
+.ic button.action{border:none;border-radius:16px;min-height:48px;min-width:48px;
+  padding:5px 9px;background:var(--surface);color:var(--ink)}
+.ic button.action:first-of-type{background:var(--accent);color:var(--onAccent);box-shadow:inset 0 0 0 1px var(--onField)}
+.ic .action svg{width:1.25em;height:1.25em;flex:none}
+.ic .action span{min-width:0}
+.ic div.action{grid-column:1/-1;justify-content:start;font-size:.94em}
+.ic button span{overflow-wrap:normal}
+.ic.tight{padding:6px 12px;gap:4px}
 .ic.tight .event{font-size:1.2em;margin:0}
 .ic.tight .art{height:86px}
 .ic.tight section{padding:7px 12px}
@@ -65,8 +79,7 @@ This self-contained reference is also the offline layout test. Adapt primitives 
 .ic.tall{padding:20px;gap:14px}
 .ic.tall .art{width:43%;height:126px}
 .ic.tall .event{font-size:1.55em}
-.ic.tall .row{padding:10px 0}
-.ic.tall footer{flex-direction:column;align-items:stretch}
+.ic.tall footer:not(.single){grid-template-columns:1fr}
 .ic.neutral{justify-content:center;text-align:center}
 </style>
 <script>
@@ -167,6 +180,130 @@ function policyDisplay({restricted,policyNumber:n,policyMode:mode='full'}){
   if(n.startsWith('•••') && chars.length<=6) return n
   return chars.length>3?'•••'+chars.slice(-3).join(''):''
 }
+// Creation only. Inputs come from the vetted public service list, never raw documents.
+const services={
+  line:['LINE','chat'], whatsapp:['WhatsApp','chat'], messenger:['Messenger','chat'],
+  telegram:['Telegram','chat'], chat:['Web chat','chat'], contact:['Contact','book'],
+  call:['Call assistance','phone'], claims:['Claims','document'],
+  roadside:['Roadside','wrench'], towing:['Towing','truck'], garages:['Garages','tools'],
+  hospitals:['Hospitals','hospital'], travel:['Travel help','headset'], repairs:['Repairs','tools'],
+  vet:['Vet network','paw'], email:['Email','mail'], website:['Website','globe'],
+  policy:['Policy details','card']
+}
+const helpByType={
+  health:['hospitals'], group:['hospitals'], critical:['hospitals'], accident:['hospitals'],
+  life:['policy'], savings:['policy'], car:['roadside','towing','garages'],
+  compulsory:['policy'], motorbike:['roadside','towing','garages'], travel:['travel'],
+  home:['repairs'], pet:['vet'], device:['repairs'], business:['policy'], other:['policy']
+}
+const channelPaths={
+  line:['line.me',/^\/(?:R\/)?ti\/p\/(?:@|%40)[\w.-]+\/?$/i],
+  whatsapp:['wa.me',/^\/[1-9]\d{6,14}\/?$/],
+  messenger:['m.me',/^\/[a-z0-9][\w.]*\/?$/i],
+  telegram:['t.me',/^\/[a-z][a-z0-9_]{4,31}\/?$/i]
+}
+function validTarget({kind,target},hosts){
+  if(typeof target!=='string' || !target || /[\s\x00-\x1f\x7f]/.test(target)) return false
+  if(kind==='call') return /^\+?\d{3,15}$/.test(target)
+  if(kind==='email') return /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(target)
+  // Conservative subset of direct public links. No query, fragment or nested URL.
+  if(!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w./@%-]*)?$/i.test(target)) return false
+  let url
+  try { url=new URL(target) } catch { return false }
+  const {hostname,pathname}=url
+  if(hostname.split('.').some(label=>!label || /^-|-$|^xn--/.test(label))) return false
+  if(target.slice(8).split('/').slice(1).some(part=>part==='.' || part==='..')) return false
+  if(Object.hasOwn(channelPaths,kind)){
+    const [host,pattern]=channelPaths[kind]
+    return host===hostname && pattern.test(pathname) && !pathname.includes('..')
+  }
+  return Array.isArray(hosts) && hosts.includes(hostname) &&
+    !Object.values(channelPaths).some(([host])=>hostname===host) &&
+    !/[%@]|\/\/|(?:^|\/)\.{1,2}(?:\/|$)/.test(target.slice(8)) &&
+    !/\/(?:login|redirect|oauth|send|share|track)(?:\/|$)/i.test(pathname)
+}
+function planActions(d){
+  if(d.restricted || d.noContacts) return []
+  const groups=new Map()
+  for(const item of Array.isArray(d.candidates)?d.candidates:[]){
+    if(!item || item.verified!==true || typeof item.kind!=='string' || !Object.hasOwn(services,item.kind) ||
+       !['insurer','region','product'].every(k=>typeof d[k]==='string' && d[k].trim() && d[k]===item[k]) ||
+       !validTarget(item,d.hosts)) continue
+    const {kind,target}=item
+    if(typeof d.policyNumber==='string' && d.policyNumber.length>=4 &&
+       target.toLowerCase().includes(d.policyNumber.toLowerCase())) continue
+    if(!groups.has(kind)) groups.set(kind,new Map())
+    const key=kind==='call'?target:kind==='email'?target.toLowerCase():
+      new URL(target).href.replace(/\/$/,'')
+    groups.get(kind).set(key,target)
+  }
+  // Source order reflects official product/region preference after verification.
+  const available=k=>groups.get(k)?.size===1 && !d.exclude?.includes(k)
+  const channels=[...groups.keys()].filter(k=>services[k][1]==='chat' && available(k))
+  const prefer=d.prefer ?? (d.first==='contact' || services[d.first]?.[1]==='chat'?d.first:undefined)
+  const primary=prefer===undefined?channels[0]:channels.find(k=>k===prefer)
+  const help=Object.hasOwn(helpByType,d.type)?helpByType[d.type]:helpByType.other
+  const selectedHelp=help.includes(d.first)?[d.first,...help]:help
+  const order=[primary||'contact','call','claims',...selectedHelp,'email','website','policy']
+  const seen=new Set(), actions=[]
+  let helped=false
+  for(const kind of new Set(order)){
+    if(!available(kind) || (help.includes(kind) && helped)) continue
+    const [[key,target]]=groups.get(kind)
+    if(seen.has(key)) continue
+    seen.add(key)
+    if(help.includes(kind)) helped=true
+    actions.push({kind,target})
+  }
+  const index=actions.findIndex(a=>a.kind===d.first)
+  if(index>0) actions.unshift(...actions.splice(index,1))
+  return actions
+}
+// 24-unit transparent line artwork. Geometry is constant, never provider input.
+const strokes={
+  chat:'M5 17a9 8 0 1 1 4 2L3 22z M8 11h.1 M12 11h.1 M16 11h.1',
+  phone:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q5 18 3 7q-1-4 1-4z',
+  document:'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h5',
+  wrench:'M14 4a6 6 0 0 1 4-1l-4 4 3 3 4-4a6 6 0 0 1-8 7l-8 8-2-2 8-8q-1-4 3-7z',
+  truck:'M2 17v-4h12V6h5l3 6v5h-2 M14 12h8 M8 17h8 M3 13l7-9h2v9 M4 12v-3 M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M16 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  hospital:'M6 21V3h12v18 M6 9H2v12h20V9h-4 M10 21v-6h4v6 M12 6v5 M9.5 8.5h5',
+  headset:'M3 14v-2a9 9 0 0 1 18 0v5q0 4-5 4h-4 M3 12h4v6H4l-1-1z M21 12h-4v6h3',
+  tools:'M4 3l4 2v2l13 13-1 1L7 8H5z M14 8l5-5 2 2-5 5 M9 13l-6 6 2 2 6-6',
+  paw:'M5 18q0-3 5-7 2-2 4 0 5 4 5 7 0 4-7 2-7 2-7-2z M3 8v2 M8 4v2 M16 4v2 M21 8v2',
+  mail:'M2 5h20v14H2z M2 6l10 8L22 6',
+  globe:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20z',
+  card:'M2 5h20v14H2z M6 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M5 16q3-5 6 0 M14 10h5 M14 14h4',
+  book:'M5 3h15v18H5z M3 7h3 M3 12h3 M3 17h3 M11 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M9 16q4-6 8 0'
+}
+function renderAction(parent,{kind,target},activate,cap){
+  const [label,icon]=services[kind]
+  const method=kind==='call'?'dial':kind==='email'?'compose':'https'
+  const live=typeof activate==='function' && cap?.[method]===true
+  const el=document.createElement(live?'button':'div')
+  el.className='action '+kind
+  if(live){
+    el.type='button'
+    el.onclick=event=>{if(event.isTrusted) activate(kind,target)}
+    if(cap.icons!==false){
+      el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+strokes[icon]+'"/></svg>'
+    }
+  }
+  const text=document.createElement('span')
+  text.textContent=live?label:label+' · '+target
+  el.append(text)
+  parent.append(el)
+}
+// Populate the private expanded page when supported, including overflow.
+function details(root,d,activate){
+  root.replaceChildren()
+  root.removeAttribute('style')
+  root.className=''
+  if(d.restricted) return
+  root.className='ic'
+  for(const [key,value] of Object.entries(d.theme)) root.style.setProperty('--'+key,value)
+  for(const item of planActions(d)) renderAction(root,item,activate,d.cap)
+}
 function paint(root,d,now,activate,assets){
   const [event,date]=status(d,now)
   const add=(parent,tag,cls='',text='')=>{
@@ -182,7 +319,8 @@ function paint(root,d,now,activate,assets){
     root.removeAttribute('style')
     for(const [key,value] of Object.entries(theme)) root.style.setProperty('--'+key,value)
   }
-  const fits=()=>root.scrollHeight<=root.clientHeight && root.scrollWidth<=root.clientWidth
+  const fits=()=>root.scrollHeight<=root.clientHeight && root.scrollWidth<=root.clientWidth &&
+    [...root.querySelectorAll('button,button span')].every(el=>el.scrollWidth<=el.clientWidth)
   if(d.restricted){
     start('neutral',{field:'#173247',onField:'#FFFFFF'})
     add(root,'b','','Reminder')
@@ -199,53 +337,60 @@ function paint(root,d,now,activate,assets){
     ? {...d,policyNumber:old[0][1]} : d)
   const policy=number?[d.policyLabel||'Policy',number]:null
   if(policy) facts.unshift(policy)
-  const contacts=d.contacts||[]
+  const actions=planActions(d)
+  const missingChat=!d.noContacts && !actions.some(a=>a.kind==='contact' || services[a.kind][1]==='chat')
+  const call=actions.find(a=>a.kind==='call')
   const height=root.clientHeight
-  // Try richer variants first. Protect a text-only claims channel when applicable.
-  const minRows=!d.claims && d.claimsTextFirst && contacts.length?1:0
-  for(const mode of height>=560?['tall','','tight']:height>=330?['','tight']:['tight']){
-    for(const count of [4,2,0]){
-      for(let rows=Math.min(4,contacts.length);rows>=minRows;rows--){
-        for(const second of d.secondary&&count?[true,false]:[false]){
-          start(mode,d.theme)
-          const hero=add(root,'header'), title=add(hero,'div')
-          if(d.provider) add(title,'div','name',d.provider)
-          add(title,'div','title',d.label)
-          add(title,'div','event',event)
-          if(date) add(title,'div','date',date)
-          if(d.motif) illustration(add(hero,'div','art'),d.motif,assets,d.theme.onField)
-          function fact(parent,pair){
-            const [key,value]=pair
-            const cell=add(parent,'div',pair===policy?'policy':'')
-            add(cell,'small','',key)
-            add(cell,'b','',value)
+  // Compact cards keep assistance as readable text even with one tap target.
+  const dial=call && typeof activate==='function' && d.cap?.dial===true
+  const buttons=actions.filter(a=>a!==call || dial)
+  const modes=height>=560?['tall','','tight']:height>=330?['','tight']:['tight']
+  const limit=height>=560?6:height>=330?4:height>=220?2:1
+  const min=buttons.length?1:0
+  for(let n=Math.min(limit,buttons.length);n>=min;n--){
+    for(const mode of modes){
+      for(const count of [4,2,0]){
+        start(mode,d.theme)
+        const hero=add(root,'header'), title=add(hero,'div')
+        if(d.provider) add(title,'div','name',d.provider)
+        add(title,'div','title',d.label)
+        add(title,'div','event',event)
+        if(date) add(title,'div','date',date)
+        if(call && !buttons.slice(0,n).includes(call))
+          add(title,'div','assistance','Call · '+call.target)
+        if(d.motif) illustration(add(hero,'div','art'),d.motif,assets,d.theme.onField)
+        function fact(parent,pair){
+          const [key,value]=pair
+          const cell=add(parent,'div',pair===policy?'policy':'')
+          add(cell,'small','',key)
+          add(cell,'b','',value)
+        }
+        if(count && facts.length){
+          const grid=add(root,'section','facts')
+          facts.slice(0,count).forEach(pair=>fact(grid,pair))
+        }
+        if(!count && policy && n!==1) fact(root,policy)
+        if(n){
+          const bar=add(root,'footer',n===1?'single':'')
+          if(!count && policy && n===1) fact(bar,policy)
+          for(const item of buttons.slice(0,n)) renderAction(bar,item,activate,d.cap)
+          for(const label of bar.querySelectorAll('button span')){
+            if(label.scrollWidth>label.clientWidth) label.previousElementSibling?.remove()
           }
-          if(count && facts.length){
-            const grid=add(root,'section','facts')
-            facts.slice(0,count).forEach(pair=>fact(grid,pair))
-          }
-          if(!count && policy && (!d.claims || rows)) fact(root,policy)
-          if(rows){
-            const list=add(root,'section')
-            for(const [key,value] of contacts.slice(0,rows)){
-              const line=add(list,'div','row')
-              add(line,'small','',key)
-              add(line,'b','',value)
-            }
-          }
-          if(d.claims||second){
-            const bar=add(root,'footer')
-            if(!count && policy && !rows) fact(bar,policy)
-            for(const key of ['claims','secondary']){
-              if(!d[key] || (key==='secondary'&&!second)) continue
-              const button=add(bar,'button',key==='secondary'?'second':'',d[key])
-              button.onclick=()=>activate(key)
-            }
-          }
+        }
+        if(missingChat){
+          add(root,'small','unavailable',actions.length?'Messaging unavailable':'Contact unavailable')
+        }
+        if(fits()) return true
+        if(!count && mode==='tight'){
+          root.querySelector('.name')?.remove()
           if(fits()) return true
-          if(!count && rows===minRows && mode==='tight'){
-            root.querySelector('.name')?.remove()
+          if(actions.length && missingChat){
+            // Keep assistance accessible. Report missing messaging in handover if too tight.
+            root.querySelector('.unavailable')?.remove()
             if(fits()) return true
+          }
+          if(n===min){
             root.querySelector('.art')?.remove()
             if(fits()) return true
           }
@@ -262,5 +407,5 @@ function paint(root,d,now,activate,assets){
 ## Reject and regenerate before delivery
 
 - Compare the generated result against the filled request in each offered size, after resizing back, after a date change and with larger type. Check the **actual** card or preview if accessible. Otherwise report checks as design-only and ask for on-device inspection. Never claim device fidelity from this reference.
-- Reject any missing, clipped or altered approved policy display, privacy mismatch, generic purple panels, missing approved theme without system override, a boxed or haloed silhouette, filled openings, missing motif without fallback, giant number, slider, internal scrolling, cut-off amounts/dates, empty shells, unlabeled icons, inaccessible contrast or a displaced approved claims action. Rebuild in the original chat from the approved recipe and template, preserving data and permissions. Re-run both approvals for edits or changes to displayed fields, destinations, colors or privacy. If unsupported, disclose exactly what was reduced and request a larger size or offer the static fallback.
+- Reject any missing, clipped or altered approved policy display, privacy mismatch, generic purple panels, missing approved theme without system override, a boxed or haloed silhouette, filled openings, missing motif without fallback, giant number, slider, internal scrolling, cut-off amounts/dates, empty shells, unlabeled icons, inaccessible contrast a misleading or displaced primary action, an unsupported control, a missing label or mismatched icon. Rebuild in the original chat from the approved recipe and template, preserving data and permissions. Review changed private fields or visibility once and respect scoped permissions. If unsupported, disclose exactly what was reduced and request a larger size or offer the static fallback.
 - Recheck restricted output, local day transitions, text contrast, tint, supported links and hit areas (target 48 logical units on Android, 44 on Apple). No network during resize or refresh. Never bypass a host limit or promise a refresh time.

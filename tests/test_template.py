@@ -29,10 +29,16 @@ class Template(unittest.TestCase):
 
     def test_contract(self):
         version = json.loads((ROOT / "plugins" / NAME / ".claude-plugin/plugin.json").read_text())["version"]
-        for page in [self.template, self.skill, (ROOT / "README.md").read_text()]:
+        for page in [self.template, self.skill, (ROOT / "plugins" / NAME / "README.md").read_text(),
+                     (ROOT / "plugins" / NAME / "PRIVACY.md").read_text()]:
             self.assertIn(version, page)
-        self.assertEqual(self.skill.count("**Wait.**"), 2)
+        self.assertEqual(self.skill.count("**Wait.**"), 1)
         self.assertIn("both default to no", self.skill)
+        self.assertIn("Never ask the person to choose buttons", self.skill)
+        self.assertIn("Never infer WhatsApp", self.skill)
+        self.assertIn("explicit user tap", self.skill)
+        self.assertIn("Never auto-send or prefill", self.skill)
+        self.assertNotIn("claims first", self.template)
         self.assertIn("public company name and country/region", self.theme)
         self.assertIn("Restricted always uses neutral", self.theme)
         self.assertIn("reject/regenerate preflight", self.skill)
@@ -97,6 +103,89 @@ class Template(unittest.TestCase):
         ]
         inputs, expected = zip(*cases)
         self.assertEqual(self.evaluate(f"{json.dumps(inputs)}.map(policyDisplay)"), list(expected))
+
+    def plans(self, cases):
+        scope = dict(insurer="Example", region="TH", product="Demo")
+        inputs = []
+        for records, options in cases:
+            candidates = [{**scope, "verified": True, **item} for item in records]
+            inputs.append(dict(scope, candidates=candidates, hosts=["example.org"], **options))
+        return self.evaluate(f"{json.dumps(inputs)}.map(d=>planActions(d).map(a=>a.kind))")
+
+    def test_verified_priority_and_overrides(self):
+        line = dict(kind="line", target="https://line.me/R/ti/p/%40example")
+        whatsapp = dict(kind="whatsapp", target="https://wa.me/12025550149")
+        messenger = dict(kind="messenger", target="https://m.me/example")
+        telegram = dict(kind="telegram", target="https://t.me/example")
+        contact = dict(kind="contact", target="https://example.org/contact")
+        call = dict(kind="call", target="+12025550149")
+        chat = dict(kind="chat", target="https://example.org/chat")
+        all_records = [line, whatsapp, messenger, telegram, chat, contact, call]
+        for channel in all_records[:5]:
+            with self.subTest(channel=channel["kind"]):
+                self.assertEqual(self.plans([(all_records, {"prefer": channel["kind"]})]),
+                                 [[channel["kind"], "call"]])
+        conflict = dict(line, target="https://line.me/R/ti/p/@different")
+        self.assertEqual(self.plans([
+            (all_records, {}), (all_records, dict(exclude=["line"])),
+            (all_records, dict(first="call")), (all_records, dict(noContacts=True)),
+            (all_records, dict(restricted=True)), ([call], {}), ([], {}),
+            ([line, line, conflict, chat, contact], {}), ([line, conflict, contact], {}),
+            ([line, contact], dict(prefer="whatsapp")), ([line, line], {}),
+            ([dict(line, verified=False), dict(chat, region="UK"),
+              dict(telegram, product="Wrong"), dict(messenger, insurer="Other"), contact], {}),
+        ]), [["line", "call"], ["whatsapp", "call"], ["call", "line"], [], [],
+             ["call"], [], ["chat"], ["contact"], ["contact"], ["line"], ["contact"]])
+
+    def test_bad_destinations(self):
+        bad = [
+            "tel:+12025550149", "mailto:help@example.org", "javascript:alert(1)",
+            "intent://example.org", "http://example.org", "https://example.org.evil.test",
+            "https://example.org/chat?body=private", "https://example.org/chat#secret",
+            "https://user@example.org", "https://example.org/redirect/chat",
+            "https://example.org/%2Fsecret", "https://example.org/DEMO-118",
+            "https://example.org/../chat", "https://example.org/login",
+        ]
+        records = [dict(kind="chat", target=t) for t in bad]
+        records += [dict(kind=k, target=t) for k, t in [
+            ("whatsapp", "+12025550149"), ("whatsapp", "https://wa.me/12025550149?text=x"),
+            ("whatsapp", "https://wa.me.evil.test/12025550149"),
+            ("line", "https://line.me/"), ("messenger", "https://example.org/chat"),
+            ("email", "help@example.org?body=x"), ("call", "*123#"), ("unknown", "https://example.org")
+        ]]
+        self.assertEqual(self.plans([([record], dict(policyNumber="DEMO-118")) for record in records]),
+                         [[] for _ in records])
+
+    def test_help_order_and_duplicates(self):
+        kinds = "claims roadside towing garages hospitals travel repairs vet policy email website"
+        records = [dict(kind=k, target="https://example.org/" + k) for k in kinds.split()]
+        records[-2]["target"] = "help@example.org"
+        table = self.evaluate("helpByType")
+        self.assertEqual(len(table), 15)
+        expected = dict(health="hospitals", group="hospitals", accident="hospitals",
+                        critical="hospitals", life="policy", savings="policy", compulsory="policy",
+                        car="roadside", motorbike="roadside", travel="travel", home="repairs",
+                        pet="vet", device="repairs", business="policy", other="policy")
+        self.assertEqual(self.plans([(records, dict(type=k)) for k in expected]),
+                         [["claims", help_kind, "email", "website"] +
+                          ([] if help_kind == "policy" else ["policy"]) for help_kind in expected.values()])
+        records[1]["target"] = "https://EXAMPLE.org/claims/"
+        self.assertEqual(self.plans([(records, dict(type="car"))])[0][:2], ["claims", "towing"])
+        self.assertEqual(self.plans([(records, dict(type="car", first="garages"))])[0][:2],
+                         ["garages", "claims"])
+
+    def test_icon_and_label_coverage(self):
+        services, paths = self.evaluate("[services,strokes]")
+        expected = dict(line="chat", whatsapp="chat", messenger="chat", telegram="chat",
+                        chat="chat", contact="book", call="phone", claims="document",
+                        roadside="wrench", towing="truck", garages="tools", hospitals="hospital",
+                        travel="headset", repairs="tools", vet="paw", email="mail",
+                        website="globe", policy="card")
+        self.assertEqual({k: v[1] for k, v in services.items()}, expected)
+        self.assertEqual(set(paths), set(expected.values()))
+        self.assertTrue(all(v[0].strip() for v in services.values()))
+        self.assertEqual([services[k][0] for k in ("line", "whatsapp", "messenger", "chat", "contact")],
+                         ["LINE", "WhatsApp", "Messenger", "Web chat", "Contact"])
 
     def test_local_dates(self):
         cases = [

@@ -30,6 +30,8 @@ class Distribution(unittest.TestCase):
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
         plugin = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())
         entry, = market["plugins"]
+        self.assertNotIn("icon", plugin)
+        self.assertNotIn("icon", entry)
         self.assertEqual(ROOT / entry["source"], PLUGIN)
         self.assertEqual(entry["name"], plugin["name"])
         self.assertEqual(plugin["name"], NAME)
