@@ -102,11 +102,6 @@ svg {width:52px; height:52px}
 .card.simple .facts div {font-size:42px}
 .card.simple .facts div:first-child {font-size:61px}
 .card.simple .summary {height:228px; display:flex; flex-direction:column; justify-content:center}
-#gallery {position:relative; padding-top:12px; display:flex; width:1920px; height:820px; align-items:center; justify-content:center; gap:48px; background:var(--canvas)}
-#gallery .holder {width:564px; height:564px}
-#gallery .card {transform:scale(.794); transform-origin:top left}
-#gallery .caption {position:absolute; top:64px; left:65px; font-size:37px; color:var(--muted); font-weight:600}
-#gallery .caption:last-child {top:auto; left:auto; right:65px; bottom:64px}
 .art.stack .card {position:absolute; transform:scale(.87)}
 .art.stack .travel {transform:translate(-114px,2px) rotate(-9deg) scale(.77)}
 .art.stack .home {transform:translate(114px,2px) rotate(9deg) scale(.77)}
@@ -134,10 +129,11 @@ svg {width:52px; height:52px}
     </div>
     <div class="facts">
       <div class="payment">
-        <span><small>Next payment due</small>29 Dec 2026</span>
-        <span class="policy"><small>Policy number</small>•••789</span>
+        <span><small>Next payment due</small><span class="due">29 Dec 2026</span></span>
+        <span class="policy"><small>Policy number</small><span class="suffix">•••789</span></span>
       </div>
-      <div><small>Amount paid</small>฿28,400</div><div><small>Cover until</small>30 Jun 2027</div>
+      <div><small>Amount paid</small><span class="paid">฿28,400</span></div>
+      <div><small>Cover until</small><span class="end">30 Jun 2027</span></div>
     </div>
     <div class="actions">@globe@Insurer website</div>
   </div>

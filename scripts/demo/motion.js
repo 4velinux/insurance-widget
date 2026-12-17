@@ -161,7 +161,7 @@ function seek(time) {
   return true;
 }
 
-// Independent examples from the original stills, as of 17 December 2026.
+// Paid-in-full examples behind the health card in the hero still.
 function example(style, label, days, date, paid, extra, value) {
   const wrapper = document.createElement('div');
   wrapper.innerHTML = template('card');
@@ -181,8 +181,6 @@ function example(style, label, days, date, paid, extra, value) {
 }
 
 async function still(name) {
-  const travel = example('travel','Travel',7,'24 Dec 2026','฿1,290','Destination','Japan');
-  const home = example('home','Home',45,'31 Jan 2027','฿4,650','Property','Apartment');
   if (name==='types') {
     const names = ['Health','Group health','Critical illness','Personal accident','Life','Savings and annuity','Car',
       'Compulsory motor','Motorbike','Travel','Home','Pet','Device','Anything else'];
@@ -193,13 +191,11 @@ async function still(name) {
       const x = 48 + (i%7)*266, y = 48 + Math.floor(i/7)*246;
       return `<div class="type"><div style="background-position:-${x}px -${y}px"></div><span>${label}</span></div>`;
     }).join('')+'</div>';
-  } else if (name==='cards') {
-    document.body.innerHTML = '<div id="gallery"><div class="caption">Home screen examples · Sample data</div>'+
-      [travel,template('card'),home].map(s=>'<div class="holder">'+s+'</div>').join('')+
-      '<div class="caption">17 December 2026</div></div>';
   } else {
     build(sequence.find(({s})=>s[0]===(name==='tap'?'contacts':'hero')));
     if (name==='hero') {
+      const travel = example('travel','Travel',7,'24 Dec 2026','฿1,290','Destination','Japan');
+      const home = example('home','Home',45,'31 Jan 2027','฿4,650','Property','Apartment');
       $('.art').classList.add('stack');
       $('.art').innerHTML = travel+home+template('card');
       $('.sub').textContent = 'Turn any policy into your own home screen card with Claude.';

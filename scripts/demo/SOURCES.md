@@ -12,7 +12,7 @@ python scripts/demo/render.py --kit "$BRAND_THEMES" --logo "$CLAUDE_SVG" --out d
 python scripts/demo/verify.py /tmp/card-review.jpg
 ```
 
-The second command replaces `docs/demo.mp4` and the six files in `docs/images` (loop, poster, hero, cards, types and contact example). The third decodes both animations, checks stream counts and loop continuity, and writes a review sheet. For a shallow clone, pass `--original /path/to/original-demo.mp4` with the original 57-second demo. Otherwise the script extracts it from the initial commit. Supply only trusted local artwork. The renderer needs no policy file, Claude login or network access.
+The second command replaces `docs/demo.mp4` and five files in `docs/images` (loop, poster, hero, types and contact example). It leaves the seven README gallery images intact. The third command decodes both animations, checks stream counts and loop continuity, and writes a review sheet. For a shallow clone, pass `--original /path/to/original-demo.mp4` with the original 57-second demo. Otherwise the script extracts it from the initial commit. Supply only trusted local artwork. The renderer needs no policy file, Claude login or network access.
 
 ## Shot sources
 
@@ -30,7 +30,15 @@ The second command replaces `docs/demo.mp4` and the six files in `docs/images` (
 | 37.8 | Enlarge the payment date | The same panel also shows amount paid and cover end. |
 | 41.4 | Return to the finished card | The loop returns to the exact opening frame. |
 
-All interactions are illustrations. No device test or live policy processing is shown. The sample data is fictional. The gallery shows two additional fictional examples. From 17 December 2026, travel cover ends in 7 days on 24 December and home cover ends in 45 days on 31 January 2027. The destination and property labels are illustrative.
+All interactions and policy details are fictional. No device test or live policy processing is shown.
+
+### README galleries
+
+The expanded cards (`card-*.png`) use the three right-hand panels of `docs/images/tap.png` from commit `01a2a42`. The large widgets (`widget-*.png`) keep the illustrated headers, countdowns and two-column details from the four masked widgets based on `docs/images/cards.png` in `01a2a42`. Four labeled contact rows and two policy actions replace the shortcut buttons. These are standalone stills with neutral labels, masked policy and plate numbers, fictional contact details and a generic property description. The contact rows and actions illustrate the design only.
+
+On 17 December 2026, the health payment is due in 12 days, car renewal in 78 days and home renewal in 45 days. Travel cover ends in 7 days. The amounts are previous payments.
+
+### Artwork
 
 The original category artwork is preserved in `type-art.png`. The renderer uses its icon regions with new solid-backed captions. The landscape frame, byline, Inter (OFL), ink violet palette and Lucide icons come from the brand kit. The Claude mark is from Simple Icons (CC0) and appears outside the widget. Product marks belong to their owners.
 

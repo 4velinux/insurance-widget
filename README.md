@@ -68,13 +68,28 @@ To check the conversion yourself, subtract 543 from each Thai Buddhist year. You
 
 Type a date and choose a neutral label. No policy number, insurer or amount needed. On small, shared or locked screens, stick to **Reminder** and the days left.
 
-**🪪 The full card**
+### 🪪 Expanded cards
 
-On a larger, private Home Screen, add the amount you paid, the next payment date and the last day of cover. Pick one policy at a time.
+On **17 December 2026**, the health payment is due in **12 days**, the car policy renews in **78 days** and the paid-up travel policy has **7 days** of cover left. Open any image for a closer look.
 
-![Three illustrated cards for health, travel and home insurance, showing a payment due in 12 days and cover ending in 7 and 45 days respectively.](docs/images/cards.png)
+<p align="center">
+  <a href="docs/images/card-health.png"><img src="docs/images/card-health.png" width="300" alt="Health Insurance •••789. Payment due 29 Dec 2026, ฿28,400 paid, covered through 30 Jun 2027. Contact options, Mark as paid and Find a network hospital."></a>
+  <a href="docs/images/card-car.png"><img src="docs/images/card-car.png" width="300" alt="Car insurance •••118. Renewal due 5 Mar 2027, ฿14,950 paid. Contact options, Mark as paid and Find a network garage."></a>
+  <a href="docs/images/card-travel.png"><img src="docs/images/card-travel.png" width="300" alt="Travel insurance •••204. Paid in full, ฿1,290. Covered through 24 Dec 2026. Contact options, Show policy to clinic and Start a claim."></a>
+</p>
 
-These examples use fictional policy details. The demo shows an approved, masked policy number and a sample website button with no live link. The [illustrations](scripts/demo/SOURCES.md) show the intended flow. Layouts and controls vary by device.
+### 📱 Large Home Screen widgets
+
+Below the two columns of policy details, you’ll find phone, LINE, email and website contacts. The home policy renews in **45 days** on **31 January 2027**. Its buttons let you report damage or find a repair service.
+
+<p align="center">
+  <a href="docs/images/widget-health.png"><img src="docs/images/widget-health.png" width="400" alt="Health •••789. 12 days to pay, due 29 Dec 2026. ฿28,400 paid, covered through 30 Jun 2027. Phone, LINE, email and website. Mark as paid or find a network hospital."></a>
+  <a href="docs/images/widget-car.png"><img src="docs/images/widget-car.png" width="400" alt="Car •••118. 78 days to renew, due 5 Mar 2027. ฿14,950 paid, masked plate. Roadside phone, LINE, email and website. Mark as paid or find a network garage."></a>
+  <a href="docs/images/widget-travel.png"><img src="docs/images/widget-travel.png" width="400" alt="Travel •••204. 7 days left, covered through 24 Dec 2026. ฿1,290 paid in full. Assistance phone, LINE, email and website. Show policy to clinic or start a claim."></a>
+  <a href="docs/images/widget-home.png"><img src="docs/images/widget-home.png" width="400" alt="Home •••203. Apartment cover renews in 45 days on 31 Jan 2027. ฿4,650 paid. Claims phone, LINE, email and website. Report property damage or find a repair service."></a>
+</p>
+
+These [illustrations](scripts/demo/SOURCES.md) use fictional details and masked policy numbers. The buttons are examples. Available actions vary by device. Keep details on a private Home Screen with enough room to read them.
 
 **☎️ Optional contacts**
 

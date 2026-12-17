@@ -100,12 +100,12 @@ def render(args, folder):
         # Reload for each independent still to avoid carrying animation state.
         images = args.out / "images"
         images.mkdir(exist_ok=True)
-        for name, height in (("hero", 1080), ("tap", 1080), ("cards", 820), ("types", 592)):
+        for name, height in (("hero", 1080), ("tap", 1080), ("types", 592)):
             page.reload()
             page.evaluate("setup", False)
             page.evaluate("still", name)
             page.screenshot(path=images / f"{name}.png", clip={
-                "x": 0, "y": 0, "width": 1920, "height": height})
+                "x": 0, "y": 0, "width": page.viewport_size["width"], "height": height})
         browser.close()
 
 
