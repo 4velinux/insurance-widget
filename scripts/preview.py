@@ -260,6 +260,22 @@ def check_actions(page, root, output):
             }
           }
         }""", dict(keys=TYPE_KEYS, types=TYPES))
+    # A bound dialer must not hide the approved number on large private cards.
+    phone = DATA["candidates"][1]["target"]
+    for width, height in [(380, 364), (380, 645), (338, 354), (720, 354)]:
+        page.set_viewport_size(dict(width=width, height=height))
+        assert page.evaluate("n=>visiblePolicy({policyNumber:n},n)", LONG)
+        assert root.inner_text().count(phone) == 1, (width, height, root.inner_text())
+        assert root.get_by_role("button").first.inner_text() == "Web chat"
+        root.get_by_role("button", name="Call assistance", exact=True).click()
+        assert page.evaluate("action") == ["call", phone]
+        assert page.evaluate("render({...data,policyMode:'omit'})")
+        assert DATA["policyNumber"] not in root.inner_html() and phone in root.inner_text()
+        for override in [dict(exclude=["call"]), dict(noContacts=True),
+                         dict(candidates=[dict(DATA["candidates"][1], verified=False)])]:
+            assert page.evaluate("d=>visiblePolicy(d,data.policyNumber)", override)
+            assert phone not in root.inner_html() and not root.locator(".call").count()
+    page.evaluate("window.action=null")
     page.set_viewport_size(dict(width=380, height=364))
     assert page.evaluate("""render({...data,candidates:records})""")
     assert root.get_by_role("button", name="LINE", exact=True).count() == 1

@@ -4,7 +4,7 @@
 
 Read this whole file. Pass a filled version of this instruction **and the relevant layout, resolved colors, drawing and logic below** into the actual widget creation or edit request. Don't hand off a generic summary or rely on the builder seeing these files. These are reference primitives, not a documented Claude API. Translate to the supported widget format. Never substitute a web page or standalone HTML artifact for a widget.
 
-> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [six resolved hex tokens, approved category title and selected offline artwork or its path tuple below]. Lay the symbol directly on the field. Preserve transparency inside and around it with no tile, matte, shadow or glow. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. On every private size show [approved policy display and mode] in full beside or above the primary action, wrapping without truncation. Keep the exact event date beside a compact countdown. Apply [ordered verified service bindings and text fallbacks] automatically. Put one prominent [actual messenger or Contact] first with [matching transparent line icon] and a short visible label. Keep essential assistance, Claims and distinct category help accessible. Use the private expanded page for overflow. Never ask for button, order or icon selection. External actions require an explicit tap and all host prompts. Never send or prefill personal information. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
+> Make or rebuild one Claude Home Screen widget for [device, allowed sizes, privacy]. Bind only [approved literal values, calculation dates, allowed actions]. Use [six resolved hex tokens, approved category title and selected offline artwork or its path tuple below]. Lay the symbol directly on the field. Preserve transparency inside and around it with no tile, matte, shadow or glow. Recompute [event rule] on local refresh. On every resize recompose the following fixed, non-scrolling layouts from the same data. On every private size show [approved policy display and mode] in full beside or above the primary action, wrapping without truncation. Keep the exact event date beside a compact countdown. Apply [ordered verified service bindings and text fallbacks] automatically. Put one prominent [actual messenger or Contact] first with [matching transparent line icon] and a short visible label. On large private cards show the verified assistance number with the approved policy display even when Call assistance is bound. Respect exclusions. Keep essential assistance, Claims and distinct category help accessible. Use the private expanded page for overflow. Never ask for button, order or icon selection. External actions require an explicit tap and all host prompts. Never send or prefill personal information. Preserve hierarchy on monochrome surfaces. Use only the supported controls listed here. No network or permissions for data, feeds or assets. Return the widget card and report any missing features.
 
 Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unpaid only) and end (last covered day). Translate strings and date formatting for the user's locale. Supply label (approved type or short title), optional provider, motif, theme, facts as ordered [label,value] pairs (Paid including currency, Cover through if distinct, interval or extra). Refresh dependent facts with the event. Restricted inputs contain only restricted=true and approved calculation dates. Neutralize before constructing any view, including expanded content.
 
@@ -21,7 +21,7 @@ Bind fields explicitly. Omit unknowns. Use local ISO calendar dates for due (unp
 |---|---|
 | 380 × 175 small wide | Illustrated title, event and date. Assistance number and Policy beside the primary channel. |
 | 380 × 270 medium | Same hero, 2 × 2 facts starting with Policy, channel and Call assistance. |
-| 380 × 364 square | Add Claims and one distinct category service. |
+| 380 × 364 square | Show the assistance number under the date. Add Claims and one distinct category service. |
 | 380 × 645 tall | Enlarge art and spacing, show complete approved grid, full-width actions and secondary contacts where space permits. |
 
 These are fitting examples, never assumed platform sizes. Apply the most detailed variant that fits both dimensions. Reduce space, secondary actions, extra contacts and optional facts before removing the motif. Keep the event and date together. Keep the approved policy display on compact, expanded and large private Android and Apple cards even with no contacts or text-only services. Wrap long strings across lines or a full-width row without changing characters. Never shorten, ellipsize, mask to fit or drop it. Never clip, auto-shrink type, scroll or hide core facts behind tabs. If even the minimal layout fails, request a larger size or provide the text fallback. No empty cards or placeholders. Keep the approved category title readable with or without art. If colors are overridden, preserve event wording, weight, spacing, separators and labels using system foreground/background pairs.
@@ -341,7 +341,7 @@ function paint(root,d,now,activate,assets){
   const missingChat=!d.noContacts && !actions.some(a=>a.kind==='contact' || services[a.kind][1]==='chat')
   const call=actions.find(a=>a.kind==='call')
   const height=root.clientHeight
-  // Compact cards keep assistance as readable text even with one tap target.
+  // Large cards always show the digits. Compact cards need them when Call is absent.
   const dial=call && typeof activate==='function' && d.cap?.dial===true
   const buttons=actions.filter(a=>a!==call || dial)
   const modes=height>=560?['tall','','tight']:height>=330?['','tight']:['tight']
@@ -356,7 +356,7 @@ function paint(root,d,now,activate,assets){
         add(title,'div','title',d.label)
         add(title,'div','event',event)
         if(date) add(title,'div','date',date)
-        if(call && !buttons.slice(0,n).includes(call))
+        if(call && (height>=330 || !buttons.slice(0,n).includes(call)))
           add(title,'div','assistance','Call · '+call.target)
         if(d.motif) illustration(add(hero,'div','art'),d.motif,assets,d.theme.onField)
         function fact(parent,pair){

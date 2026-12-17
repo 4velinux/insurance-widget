@@ -25,7 +25,7 @@ Nine transparent silhouettes sit directly on the card color. Light backgrounds u
 
 One verified official messenger for your insurer, product and region comes first, with a speech bubble and the actual channel name. Without one, look for **Contact** or an explanation of what is unavailable. Claude uses supplied verified service details or a permitted public check. A phone number alone never implies WhatsApp. You can request a specific channel, change the order or skip contacts.
 
-Look for Call assistance, Claims and relevant help such as Roadside or Hospitals. Each supported button has a short label and a matching line icon where available. Compact layouts keep the primary channel and assistance number handy. Secondary details such as Email and Website can appear on the expanded page or in chat. Unsupported actions appear as plain text. Opening a destination needs your tap and any app permissions. Nothing is sent automatically.
+Look for Call assistance, Claims and relevant help such as Roadside or Hospitals. Each supported button has a short label and a matching line icon where available. Large private cards show the verified assistance number alongside the approved policy number even when Call assistance is available. Compact layouts keep the primary channel and assistance number handy. Secondary details such as Email and Website can appear on the expanded page or in chat. Unsupported actions appear as plain text. Opening a destination needs your tap and any app permissions. Nothing is sent automatically.
 
 ## What happens to your data
 

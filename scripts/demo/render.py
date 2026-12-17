@@ -1,5 +1,6 @@
 """Offline 16:9 render. See SOURCES.md for assets, dependencies and usage."""
 import argparse
+import json
 from pathlib import Path
 import re
 import shutil
@@ -9,13 +10,13 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
+from cards import PACKAGE, render_cards
+
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-OLD = "01a2a42b7ffa8dea1e94ca68cd5f9a4eb09167af1c12720334773f11bdff54ac"
 FF = ["ffmpeg", "-nostdin", "-loglevel", "error", "-y"]
 
 
-def prepare(folder, kit, logo, original):
+def prepare(folder, kit, logo, palettes):
     index = folder / "index.html"
     index.touch()
     sp.run([sys.executable, "-B", kit / "hyperframes/install.py", folder,
@@ -27,23 +28,10 @@ def prepare(folder, kit, logo, original):
         body = template.split("<template>")[1].split("<script>")[0]
         html = html.replace(f"<!-- {layer} -->", body)
     icons = kit / "icons/lucide"
-    html = re.sub(r"@([a-z-]+)@", lambda m: (logo if m[1] == "claude" else
+    html = re.sub(r"@([a-z0-9-]+)@", lambda m: (logo if m[1] == "claude" else
                   icons / (m[1] + ".svg")).read_text(), html)
-    index.write_text(html)
+    index.write_text(html.replace("PALETTES", json.dumps(palettes)))
     shutil.copy(HERE / "motion.js", folder)
-    shutil.copy(HERE / "type-art.png", folder)
-    # Remove the old widget before any browser frame can reference it.
-    # Preserve just the illustrated phone frame, clock and wallpaper.
-    old = original or folder / "original.mp4"
-    if original is None:
-        with old.open("wb") as stream:
-            sp.run(["git", "show", OLD + ":docs/demo.mp4"], cwd=ROOT, stdout=stream, check=True)
-    sp.run(FF + ["-ss", "45", "-i", old, "-frames:v", "1", "-vf",
-                 "crop=414:868:900:96,drawbox=14:132:386:400:0xF3EFFB:t=fill",
-                 folder / "phone.png"], check=True)
-    for name, x, y in [("art", 99, 67), ("travel", 631, 313), ("home", 897, 313)]:
-        sp.run(FF + ["-i", HERE / "type-art.png", "-frames:v", "1", "-vf",
-                     f"crop=148:146:{x}:{y}", folder / f"{name}.png"], check=True)
     return index
 
 
@@ -53,6 +41,7 @@ def capture(page, folder, kind):
     size = "960:540" if short else "1920:1080"
     duration = page.evaluate("setup", short)
     page.evaluate("document.fonts.ready")
+    assert round(duration, 3) == (18 if short else 45)
     out = folder / (kind + ".mp4")
     # Lossless RGB intermediate keeps type edges intact for GIF palette reduction.
     encode = ["-c:v", "libx264rgb", "-crf", "0"] if short else [
@@ -74,10 +63,11 @@ def capture(page, folder, kind):
 
 
 def render(args, folder):
-    index = prepare(folder, args.kit.resolve(), args.logo.resolve(), args.original)
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("chromium"))
-        page = browser.new_page(viewport={"width": 1920, "height": 1080})
+        palettes = render_cards(browser, args.package, args.out / "images", folder)
+        index = prepare(folder, args.kit.resolve(), args.logo.resolve(), palettes)
+        page = browser.new_page(offline=True, viewport={"width": 1920, "height": 1080})
         page.goto(index.as_uri())
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.fonts.check('760 72px Inter')")
@@ -95,11 +85,10 @@ def render(args, folder):
                         "split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
                         "-loop", "0", images / "demo.gif"], check=True)
             film = capture(page, folder, "film")
-            sp.run(FF + ["-i", film, "-frames:v", "1", "-q:v", "2", images / "demo-poster.jpg"], check=True)
+            sp.run(FF + ["-ss", "2.5", "-i", film, "-frames:v", "1", "-q:v", "2", images / "demo-poster.jpg"], check=True)
             shutil.copy(film, args.out / "demo.mp4")
         # Reload for each independent still to avoid carrying animation state.
         images = args.out / "images"
-        images.mkdir(exist_ok=True)
         for name, height in (("hero", 1080), ("tap", 1080), ("types", 592)):
             page.reload()
             page.evaluate("setup", False)
@@ -114,7 +103,7 @@ if __name__ == "__main__":
     ap.add_argument("--kit", type=Path, required=True)
     ap.add_argument("--logo", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--original", type=Path)
+    ap.add_argument("--package", type=Path, default=PACKAGE)
     ap.add_argument("--preview", action="store_true")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

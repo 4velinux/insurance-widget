@@ -1,0 +1,55 @@
+<style>
+body {margin:0}
+main {width:100vw;height:100vh}
+.ic .assistance {margin-top:4px}
+.ic.tall header {flex:none}
+.ic.tall footer {flex:1}
+.ic.tall footer:not(.single) {grid-template-rows:repeat(6,1fr)}
+.ic.tall button.action {justify-content:start;padding:0 16px;gap:10px}
+.ic.tall .action small {margin-left:auto;font-size:14px}
+.ic.tall .action svg {width:22px;height:22px}
+.ic.tall .facts.expanded {grid-template-columns:1fr;gap:9px;padding:14px}
+.expanded div {display:flex;justify-content:space-between;align-items:center}
+.ic .date {font-size:1.02em}
+.ic .assistance {font-size:1em}
+.ic .assistance b {display:block;font-size:1.15em}
+.ic .policy b {font-size:1.07em}
+</style>
+<main></main>
+<script>
+async function draw([style,d]){
+  const card=document.querySelector('main')
+  d.theme=resolveTheme(...d.palette)
+  // No host bridge. The button callback can never dial, compose or navigate.
+  if(style==="film") d.facts=[["Vehicle","Sedan"]]
+  if(!paint(card,d,new Date(2026,11,17),()=>{},assets)) throw Error('Card failed to fit')
+  const header=card.querySelector('header>div')
+  // Spell out which team answers the assistance line, keeping all ten digits.
+  const line=header.querySelector('.assistance')
+  if(!line || !line.textContent.includes(d.candidates[1].target)) throw Error('Missing Call digits')
+  header.querySelector('.event').style.textWrap='balance'
+  line.innerHTML=d.service+'<b>'+d.number+'</b>'
+  const buttons=[...card.querySelectorAll('button')]
+  if(style==='card') card.querySelector('.facts').classList.add('expanded')
+  if(style!=='film'){
+    const info={chat:d.hosts[0]+'/chat',call:d.number,email:'help@'+d.hosts[0],
+      website:d.hosts[0],claims:'Claims guide',garages:'Find a garage',hospitals:'Find a hospital',
+      travel:'Get help abroad',repairs:'Find a repair service'}
+    for(const el of buttons){
+      const detail=document.createElement('small')
+      detail.textContent=info[el.classList[1]]
+      el.append(detail)
+    }
+  }
+  await card.querySelector('img').decode()
+  const fail=why=>{throw Error(why+' '+style+' '+d.type+' '+card.innerText)}
+  if(buttons.length!==(style==='film'?4:6) || !buttons[0].matches('.chat') ||
+    !buttons[1].matches('.call') || buttons.some(el=>!el.querySelector('svg')||el.clientHeight<48) ||
+    card.querySelector('.policy b')?.innerText!==d.policyNumber) fail('Missing content')
+  for(const el of [card,...card.querySelectorAll('header,footer,section,button,span,small,b')]){
+    if((el.clientWidth && el.scrollWidth>el.clientWidth+1) || (el.clientHeight && el.scrollHeight>el.clientHeight+1))
+      fail('Overflow '+el.className)
+  }
+  return card.querySelector('.event').innerText
+}
+</script>
