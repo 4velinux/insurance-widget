@@ -23,14 +23,14 @@ The second command replaces `docs/demo.mp4` and the six files in `docs/images` (
 | 6 | Pick a device and consider visibility | [Android](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android) and [Apple](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) widget guidance. This example chooses the Android Home Screen only. |
 | 10.2 | Remove private details | Labels and empty rectangles illustrate removed fields. No text lies underneath them. |
 | 14.4 | Share only the redacted copy | Project privacy guidance and [Claude widget eligibility](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android). |
-| 19.2 | Approve the displayed fields | First confirmation. Compare dates and confirmed amount paid with the policy. No policy ID is shown or requested. |
+| 19.2 | Approve the displayed fields | First confirmation. Compare dates and confirmed amount paid with the policy. The user separately supplies and approves only the fictional last three digits (•••789) for a large Home Screen widget. |
 | 24 | Choose whether to allow a lookup | Public search is optional. Only insurer, country and service are needed to find the website. |
-| 28.2 | Approve just the official website | Second confirmation. The [FWD Thailand homepage](https://www.fwd.co.th/en/) returned HTTP 200 on 17 December 2026 at the displayed domain. Check the legal entity, domain and service again for each policy. |
+| 28.2 | Approve just the official website | Second confirmation. “Insurer website” illustrates a button label. No live link or verification result is shown. Check the legal entity, domain and service again for each policy. |
 | 33 | Review access and add the widget | [Android setup from chat](https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android). Phone shell from 45 seconds into the original demo. The renderer removes the earlier card before compositing. |
 | 37.8 | Enlarge the payment date | The same panel also shows amount paid and cover end. |
 | 41.4 | Return to the finished card | The loop returns to the exact opening frame. |
 
-All interactions are illustrations. No device test or live policy processing is shown. The sample data is fictional. FWD and its public domain are real. The gallery shows two additional fictional examples. From 17 December 2026, travel cover ends in 7 days on 24 December and home cover ends in 45 days on 31 January 2027. The destination and property labels are illustrative.
+All interactions are illustrations. No device test or live policy processing is shown. The sample data is fictional. The gallery shows two additional fictional examples. From 17 December 2026, travel cover ends in 7 days on 24 December and home cover ends in 45 days on 31 January 2027. The destination and property labels are illustrative.
 
 The original category artwork is preserved in `type-art.png`. The renderer uses its icon regions with new solid-backed captions. The landscape frame, byline, Inter (OFL), ink violet palette and Lucide icons come from the brand kit. The Claude mark is from Simple Icons (CC0) and appears outside the widget. Product marks belong to their owners.
 
@@ -55,6 +55,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ## Media review, 17 December 2026
 
 - The original MP4 was 57 seconds with no audio stream. The new silent H.264 export is 1,350 frames at 30 fps, 1920 × 1080. The GIF is 270 frames at 15 fps, 960 × 540. Both decoded through the last frame. The GIF loops indefinitely and its first and last decoded RGB frames match pixel for pixel.
-- Visual and English OCR checks covered the repository stills, poster and sampled animation frames. The new media omits policy numbers, plate numbers, hotline numbers, email addresses and personal policy records. The visible public domain and Pedro’s byline are intentional. The checks sample frames and cannot independently establish provenance.
+- Visual and English OCR checks covered the repository stills, poster and sampled animation frames. The new media omits full policy numbers, plate numbers, hotline numbers, email addresses and personal policy records. The masked sample suffix and Pedro’s byline are intentional. The checks sample frames and cannot independently establish provenance.
 - The text uses solid backgrounds. Calculated white contrast on the health, travel and home panels is 8.37:1, 14.39:1 and 9.85:1 respectively. Ink on lime measures 16.74:1, muted on white 9.14:1 and violet on tint 6.24:1. The white confirmation tick on green measures 5.31:1. These are design calculations for settled frames. Device contrast, scaling and truncation still need testing.
 - The small phone demonstrates placement. The enlarged view carries the payment and cover details. Read holds let viewers check the cloud disclosure, field approvals, lookup decision, website, screen visibility and device access. No live phone or Claude account was used.

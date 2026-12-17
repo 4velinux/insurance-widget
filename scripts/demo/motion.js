@@ -13,11 +13,11 @@ const scenes = [
     'Claude processes it in the cloud. Widgets require an eligible plan.',
     'Claude uses the cloud. Eligible plan required.'],
   ['details', 8, 4, 'confirm', 'First check', 'Approve the|*card details.*',
-    'Check each field against your policy. Correct mistakes before you approve.', 'Check against your policy.'],
+    'Check each field against your policy. “Yes, show •••789 on my Home Screen only.”', '“Yes, show •••789 on my Home Screen only.”'],
   ['consent', 7, 4, 'checked', 'Optional contacts', 'Allow a|*public search?*',
     'Share only the insurer, country and service for this lookup.', 'Search only if you agree.'],
   ['contacts', 8, 3, 'checked', 'Second check', 'Confirm the|*official site.*',
-    'Open the link and check the domain. Approve the site or confirm no contacts.', 'Check the domain first.'],
+    'Check the domain before you approve a site, or confirm no contacts.', 'Check the domain first.'],
   ['install', 8, 4, 'device', 'Android example', 'Add the|*widget.*',
     'In your Claude chat, allow access only if you expect it.', 'Allow only expected access.'],
   ['date', 6, 0, 'view', 'Your next payment', 'Due on|*29 December.*',
@@ -89,7 +89,7 @@ function seek(time) {
   const t = time-scene.start, left=scene.end-time, duration=scene.end-scene.start;
   const art = scene.s[0], first = scene===sequence[0], end = scene===sequence.at(-1);
   // Skip identical read-hold captures, never skip an animated frame.
-  const settled = {hero:1.2, search:duration, redact:1.9, send:2.65, details:3.2,
+  const settled = {hero:1.2, search:duration, redact:1.9, send:2.65, details:3.5,
     contacts:2.55, consent:2.55, choose:2.55, install:3.55, date:1.55};
   const state = [scene.start, Math.min(t,settled[art]), Math.min(left,.4)]
     .map(n=>n.toFixed(5)).join('/');

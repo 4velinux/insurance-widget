@@ -74,7 +74,7 @@ On a larger, private Home Screen, add the amount you paid, the next payment date
 
 ![Three illustrated cards for health, travel and home insurance, showing a payment due in 12 days and cover ending in 7 and 45 days respectively.](docs/images/cards.png)
 
-These examples use fictional policy details. The demo includes a real insurer’s website. The [illustrations](scripts/demo/SOURCES.md) show the intended flow. Layouts and controls vary by device.
+These examples use fictional policy details. The demo shows an approved, masked policy number and a sample website button with no live link. The [illustrations](scripts/demo/SOURCES.md) show the intended flow. Layouts and controls vary by device.
 
 **☎️ Optional contacts**
 
