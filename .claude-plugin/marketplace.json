@@ -1,0 +1,12 @@
+{
+  "name": "insurance-card-widget-marketplace",
+  "description": "A Claude skill that turns an insurance policy into a home screen card",
+  "owner": { "name": "4velinux" },
+  "plugins": [
+    {
+      "name": "insurance-card-widget",
+      "source": "./plugins/insurance-card-widget",
+      "description": "Turn an insurance policy into a practical home screen card, for any insurer"
+    }
+  ]
+}

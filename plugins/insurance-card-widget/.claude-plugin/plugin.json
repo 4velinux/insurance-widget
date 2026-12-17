@@ -1,0 +1,9 @@
+{
+  "name": "insurance-card-widget",
+  "version": "0.1.0",
+  "description": "Turn an insurance policy into a practical home screen card, for any insurer",
+  "author": { "name": "4velinux" },
+  "repository": "https://github.com/4velinux/insurance-widget",
+  "license": "MIT",
+  "keywords": ["insurance", "widget", "android", "iphone", "thailand"]
+}
