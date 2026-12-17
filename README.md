@@ -46,7 +46,7 @@ For your own policy, choose a **large, private Home Screen card**. When there’
 
 Open your policy email at home and find the breakdown number for the region where you’ll be driving. **Anthropic processes messages and uploads in the cloud.** Type only the fields you want to share. Claude doesn’t need access to your inbox.
 
-Anyone who sees your Home Screen can read the card. For small Apple widgets, shared screens or anything visible while locked, choose [just a date](#just-a-date).
+Anyone who sees your Home Screen can read the card. Keep policy details off small Apple widgets, shared screens and anything visible while locked.
 
 [Set up Claude](#quick-start), fill in the brackets and paste this into a **regular chat in the Claude mobile app**. Widgets are unavailable in incognito chats. Prefer to [practice with fictional details](#try-it-with-fictional-details) first?
 
@@ -122,7 +122,7 @@ Claude’s [plugin guide](https://claude.com/docs/plugins/overview) documents in
 1. In **Settings → Capabilities**, turn on [Code execution and file creation](https://claude.com/docs/skills/overview) (also called **Create and edit files**).
 2. Open [Customize → Plugins](https://claude.ai/customize/plugins) and choose **Add → Add marketplace**. Enter `4velinux/insurance-widget`.
 3. Select **Insurance Card Widget** (`insurance-card-widget`), review the [skill instructions](plugins/insurance-card-widget/skills/insurance-card-widget/SKILL.md) and choose **Add**. Make sure it’s enabled.
-4. Open Claude on Android or iPhone with the **same account and organization**. Start a regular chat and [make your car card](#a-car-insurance-card), [use another policy](#travel-home-and-health) or [start with just a date](#just-a-date).
+4. Open Claude on Android or iPhone with the **same account and organization**. Start a regular chat and [make your car card](#a-car-insurance-card) or [use another policy](#travel-home-and-health).
 
 Prefer a ZIP? [Upload the skill directly](#other-ways-to-try-it). Using a terminal? [Claude Code](#claude-code) gives you a static preview only.
 
@@ -204,8 +204,9 @@ Start a separate card for each policy. For travel, you might want the assistance
 See the [illustrated policy types](docs/images/gallery-medium.png) and [ideas for other policies](plugins/insurance-card-widget/skills/insurance-card-widget/references/policy-types.md), including life, pet and motorbike insurance.
 
 <a name="just-a-date"></a>
+<a name="privacy-first-reminders"></a>
 
-### 📅 Just a date
+### 🔒 Privacy-first reminders
 
 ```text
 Use insurance-card-widget.
